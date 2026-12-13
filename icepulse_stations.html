@@ -293,8 +293,6 @@ function draw(){
   for(const d of datasets) if(!groups.has(d.yAxisID)) d.yAxisID=groups.keys().next().value||'y';
   if(!groups.size) scales.y={display:false};
   chart?.destroy();
-  $('scaleHint').textContent=groups.size?
-    'Each range shows the lowest and highest readings for that metric in the selected period. A single value means the low and high were the same.':'';
   chart=new Chart($('chart'),{type:'line',data:{datasets},plugins:[unitHeaders],options:{
     layout:{padding:{top:small?22:4}},
     parsing:false,animation:false,maintainAspectRatio:false,scales,
