@@ -71,7 +71,7 @@ strong{margin-top:1px}
 #dates{order:3;width:100%}
 }
 #legend span{font-size:12px}
-#scaleHint{font-size:12px;color:#52657a;margin-bottom:8px}
+#scaleHint{font-size:12px;color:#52657a;margin:0 0 12px}
 #scaleHint:empty{display:none}
 @media(max-width:650px){
 .label{font-size:11px;line-height:1.2;min-height:27px;gap:2px}
@@ -95,8 +95,8 @@ strong{font-size:17px}
 <div id="metrics" role="group" aria-label="Choose one or more metrics"></div>
 <div class="panel">
 <div class="row"><h3>Reading history</h3><output id="duration" for="range">Last 6 hours</output></div>
-<div id="legend"></div>
-<div id="scaleHint"></div><div class="plot"><canvas id="chart" role="img" aria-label="Station readings over time"></canvas><div id="notice" role="status">Connecting…</div></div>
+<div id="legend"></div><div id="scaleHint"></div>
+<div class="plot"><canvas id="chart" role="img" aria-label="Station readings over time"></canvas><div id="notice" role="status">Connecting…</div></div>
 <div class="range">
 <input type="range" id="range" min="0" max="1000" value="0" aria-label="History ending at the latest reading" disabled>
 <div class="row"><span>6 hours</span><span id="dates"></span><span>All history</span></div>
@@ -197,6 +197,7 @@ function draw(){
     m.button.setAttribute('aria-pressed',m.on);
     m.button.setAttribute('aria-disabled',m.on && active.length===1);
   }
+  $('scaleHint').textContent='';
   $('legend').replaceChildren(...active.map(m=>{
     const item=document.createElement('span');
     item.style.setProperty('--c',m.color);
@@ -204,7 +205,7 @@ function draw(){
     return item;
   }));
   const s=current;
-  $('scaleHint').textContent='';
+
   if(!s || s.failed || !s.rows) return;
   const rows=s.rows.filter(r=>r.x>=s.start && r.x<=s.end);
   const small=innerWidth<650, span=s.end-s.start;
@@ -214,7 +215,7 @@ function draw(){
     {month:'short',day:'numeric'}:{month:'short',year:'2-digit'});
   const scales={x:{type:'linear',min:s.start,max:s.end,grid:{display:false},
     ticks:{count:small?3:6,maxRotation:0,callback:v=>tickDate.format(v)}}};
-  const groups=new Map();
+  const groups=new Map(), available=new Set();
   const datasets=active.map((m,i)=>{
     const speed=m.key==='iceSpeed';
     const data=[];
@@ -239,6 +240,7 @@ function draw(){
       for(let i=data.length-1;i>0;i--) if(data[i].x===data[i-1].x && data[i].y===data[i-1].y) data.splice(i,1);
     }
     if(lo!==Infinity){
+      available.add(m.key);
       const g=groups.get(m.axis)||{lo,hi,m};
       g.lo=Math.min(g.lo,lo);g.hi=Math.max(g.hi,hi);
       groups.set(m.axis,g);
@@ -247,26 +249,56 @@ function draw(){
       backgroundColor:m.color,borderWidth:2,pointRadius:speed?4:rows.length<2?3:0,
       pointHoverRadius:5,spanGaps:false,showLine:!speed,data};
   });
-  const compact=groups.size>(small?1:2);
-  if(compact) $('scaleHint').textContent='Each unit has its own scale. The legend shows the bottom and top of each scale.';
+  // Only show unit axes for visible series with data in the current window.
+  const labels=[];
   for(const [axis,g] of groups){
-    const primary=Object.keys(scales).length===1;
-    const pad=Math.max((g.hi-g.lo)*0.08,axis==='speed'?0.05:0.5);
-    const step=axis==='speed'?100:axis==='carbon'?1:10;
-    const min=Math.floor((g.lo-pad)*step)/step,max=Math.ceil((g.hi+pad)*step)/step;
-    scales[axis]={axis:'y',type:'linear',position:primary?'left':'right',min,max,
-      display:!compact||primary,border:{display:false},grid:{display:primary,color:'#e5ecf3'},
-      title:{display:!compact,text:g.m.unit},ticks:{display:!compact,count:6,color:'#52657a',
-        callback:v=>Number(v.toFixed(axis==='speed'?3:2))}};
-    if(compact) active.forEach((m,i)=>{
-      if(m.axis===axis && !$('legend').children[i].textContent.endsWith('no data'))
-        $('legend').children[i].textContent=m.name+' · '+min+' to '+max+' '+m.unit;
-    });
+    const primary=labels.length===0;
+    const color=axis==='temp'?'#435975':g.m.color;
+    const spanMin=axis==='speed'?0.1:axis==='carbon'?10:1;
+    const padding=Math.max((g.hi-g.lo)*0.05,(spanMin-(g.hi-g.lo))/2);
+    const decimals=axis==='speed'?2:axis==='carbon'?0:1;
+    const suggestedMin=g.lo-padding;
+    const suggestedMax=g.hi+padding;
+    scales[axis]={axis:'y',type:'linear',position:axis==='temp'?'left':'right',
+      suggestedMin,suggestedMax,border:{display:false},
+      grid:{display:primary,color:'#e5ecf3',drawTicks:false},
+      title:{display:!small,text:g.m.unit,color,padding:3},
+      ticks:{color,precision:decimals,maxTicksLimit:small?5:7,padding:small?3:6,
+        font:{size:small?10:12},callback:v=>String(+v.toFixed(decimals))}};
+    labels.push({axis,color,unit:g.m.unit});
   }
+  // Place units above the tick columns on narrow screens to save plot width.
+  const unitHeaders={id:'unitHeaders',afterDraw(c){
+    if(!small) return;
+    const ctx=c.ctx;
+    ctx.save();
+    ctx.font='600 10px system-ui';
+    ctx.textAlign='center';
+    ctx.textBaseline='top';
+    for(const {axis,color,unit} of labels){
+      const scale=c.scales[axis];
+      ctx.fillStyle=color;
+      ctx.fillText(unit,(scale.left+scale.right)/2,2);
+    }
+    ctx.restore();
+  }};
   for(const d of datasets) if(!groups.has(d.yAxisID)) d.yAxisID=groups.keys().next().value||'y';
   if(!groups.size) scales.y={display:false};
   chart?.destroy();
-  chart=new Chart($('chart'),{type:'line',data:{datasets},options:{
+  // Use Chart.js limits after rounding and layout, including on resize.
+  const rangeLegend={id:'rangeLegend',afterLayout(c){
+    active.forEach((m,i)=>{
+      if(!available.has(m.key)) return;
+      const y=c.scales[m.axis];
+      const text=m.name+' · '+Number(y.min.toFixed(6))+' to '+Number(y.max.toFixed(6))+' '+m.unit;
+      const item=$('legend').children[i];
+      if(item && item.textContent!==text) item.textContent=text;
+    });
+    $('scaleHint').textContent=available.size?
+      'Each unit has its own scale. The legend shows the bottom and top of each scale.':'';
+  }};
+  chart=new Chart($('chart'),{type:'line',data:{datasets},plugins:[unitHeaders,rangeLegend],options:{
+    layout:{padding:{top:small?22:4}},
     parsing:false,animation:false,maintainAspectRatio:false,scales,
     interaction:{mode:'nearest',axis:'x',intersect:false},
     plugins:{legend:{display:false},tooltip:{callbacks:{
@@ -280,6 +312,7 @@ function reset(){
   const s=current;
   if(s){clearTimeout(s.timer);s.stop?.();s.stopFirst?.();s.stopLast?.()}
   current=null;
+  draw();
   chart?.destroy();chart=null;
   slider.value=0;slider.disabled=true;
   $('duration').textContent='Last 6 hours';
@@ -356,7 +389,7 @@ function select(doc){
       if(current!==s || s.failed || snap.metadata.fromCache) return;
       if(snap.empty){
         s.stop?.();s.stop=null;s.version++;s.first=null;s.latest=null;s.rows=null;
-        chart?.destroy();chart=null;slider.disabled=true;slider.value=0;
+        chart?.destroy();chart=null;draw();slider.disabled=true;slider.value=0;
         $('dates').textContent='';$('duration').textContent='Last 6 hours';
         $('notice').textContent='No readings yet.';status('Live');values(doc.data());return;
       }
