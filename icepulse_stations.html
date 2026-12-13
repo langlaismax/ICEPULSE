@@ -1,117 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="color-scheme" content="light only">
-  <title>IcePulse — Club Weather Dashboard</title>
-  <style>
-    :root{
-      --bg:#f7f9fc;
-      --card:#ffffff;
-      --text:#111318;
-      --muted:#5f6672;
-      --border:#e7ecf3;
-      --accent:#0f6fff;
-      --accent-2:#58b6ff;
-      --radius:14px;
-      --shadow:0 10px 30px rgba(14,30,65,.08);
-      --gap:14px;
-    }
-    *{box-sizing:border-box}
-    html,body{background:var(--bg);color:var(--text);margin:0}
-    body{padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-    header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-    h1{font-size:20px;margin:0;letter-spacing:.2px}
-    .sub{color:var(--muted);font-size:13px;margin-top:4px}
-    .wrap{display:grid;grid-template-columns:320px 1fr;gap:var(--gap);align-items:start}
-    @media (max-width: 980px){ .wrap{grid-template-columns:1fr} }
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .card h2{font-size:14px;margin:0}
-    .pad{padding:14px}
-    .stations{max-height:74vh;overflow:auto}
-    .station{padding:12px 12px;border-bottom:1px solid var(--border);cursor:pointer}
-    .station:last-child{border-bottom:none}
-    .station.active{background:linear-gradient(180deg, rgba(15,111,255,.08), rgba(15,111,255,.02))}
-    .station .name{font-weight:650}
-    .station .meta{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
-    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;color:var(--muted)}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .btn{appearance:none;border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 10px;font-size:12px;cursor:pointer}
-    .btn.active{border-color:rgba(15,111,255,.35);background:rgba(15,111,255,.08);color:#0b3a99}
-    .kpi{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:10px;margin-top:12px}
-    @media (max-width: 980px){ .kpi{grid-template-columns:repeat(2, minmax(0,1fr))} }
-    .kpi .box{padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff}
-    .kpi .label{color:var(--muted);font-size:12px}
-    .kpi .val{font-size:18px;margin-top:6px;font-weight:700}
-    canvas{width:100% !important;height:380px !important}
-    .muted{color:var(--muted)}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IcePulse — Club Weather Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#132b43;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102b44;color:white}
+.bar,main{width:min(94%,1440px);margin:auto}
+.bar,.row,.label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar{height:70px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{display:flex;align-items:center;font-size:23px;letter-spacing:-.8px;gap:10px}
+h1 span{border-left:1px solid #486075;padding-left:18px;margin-left:9px;font-size:14px;color:#d0deea;letter-spacing:0;font-weight:500}
+#conn{font-size:13px;display:flex;align-items:center;gap:9px}
+#conn:before{content:'';background:#ffc773;width:8px;height:8px;border-radius:50%}
+#conn.live:before{background:#59e1b3;box-shadow:0 0 0 4px #59e1b31c}
+main{display:grid;grid-template-columns:clamp(215px,21vw,300px) minmax(0,1fr);gap:26px;margin:30px auto;align-items:start}
+nav,.panel{border-radius:16px;border:1px solid #dce5ee;background:white;box-shadow:0 5px 16px #18365706;padding:22px}
+nav{padding:10px}
+nav .row{padding:8px 10px 16px}
+h3{font-size:16px}
+#count{background:#eef3f8;padding:2px 9px;border-radius:20px;font-size:12px}
+#stations{overflow:auto;max-height:70vh}
+button{cursor:pointer;font:inherit;color:inherit;background:white;border:0;text-align:left;border-radius:10px}
+button:focus-visible,input:focus-visible{outline:3px solid #538bdb;outline-offset:-3px}
+#stations button{width:100%;padding:14px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:550;overflow-wrap:anywhere}
+#stations button[aria-current=true]{background:#eaf2ff;color:#144eac}
+#stations button[aria-current=true]:after{content:'›';font-size:19px}
+button:hover{background:#f5f8fc}
+section{min-width:0}
+h2{font-size:clamp(21px,2vw,30px);letter-spacing:-.65px;margin:2px 0 20px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#metrics button{padding:10px 14px;border:1px solid #d7e1eb;border-radius:13px;min-width:0}
+#metrics button[aria-pressed=true]{border-color:var(--c);background:linear-gradient(110deg,white,var(--t))}
+.label{font-weight:550;font-size:13px;color:#52657a}
+.label:after{content:'';border:1px solid #becddc;border-radius:5px;width:16px;height:16px;text-align:center;line-height:16px;font-size:12px}
+[aria-pressed=true] .label:after{content:'✓';color:white;border-color:var(--c);background:var(--c)}
+strong{display:block;font-size:clamp(19px,1.65vw,24px);margin-top:2px;letter-spacing:-.6px}
+small{font-size:14px;color:#617387;font-weight:500;letter-spacing:0}
+output{font-size:13px;color:#1658ad;font-weight:650}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 12px;font-size:13px}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend span:before{content:'';width:19px;height:3px;background:var(--c);border-radius:3px}
+.plot{position:relative;height:clamp(280px,41vh,510px)}
+#notice{position:absolute;inset:0;display:grid;place-content:center;color:#51667c;background:#ffffffee;text-align:center}
+#notice:empty{display:none}
+.range{border-top:1px solid #e2eaf2;margin-top:16px;padding-top:12px;color:#52657a;font-size:12px}
+input{width:100%;margin:0;height:28px;accent-color:#1b65ca;cursor:pointer}
+#dates{text-align:center}
+@media(max-width:960px){
+main{grid-template-columns:100%;gap:16px;margin:16px auto}
+nav{display:flex;align-items:center;gap:8px;padding:6px}
+nav .row{padding:6px}
+#stations{display:flex;overflow-x:auto}
+#stations button{white-space:nowrap;width:auto;padding:10px;font-size:13px}
+#stations button[aria-current=true]:after{display:none}
+}
+@media(max-width:650px){
+.bar{height:54px}h1 span,#count{display:none}
+h2{margin-bottom:12px}
+#metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#metrics button{padding:8px 6px}
+strong{margin-top:1px}
+.panel{padding:13px 10px}
+#legend{font-size:12px;gap:6px 12px}
+.plot{height:285px}
+.range .row{flex-wrap:wrap}
+#dates{order:3;width:100%}
+}
+#legend span{font-size:12px}
+#scaleHint{font-size:12px;color:#52657a;margin-bottom:8px}
+#scaleHint:empty{display:none}
+@media(max-width:650px){
+.label{font-size:11px;line-height:1.2;min-height:27px;gap:2px}
+.label:after{flex-shrink:0;width:12px;height:12px;line-height:12px;font-size:10px}
+small{font-size:11px}
+strong{font-size:17px}
+#metrics{gap:5px}
+}
+@media(max-width:355px){#metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>IcePulse — Club Weather Dashboard</h1>
-      <div class="sub">Live Firestore view of all stations (multi-club). Select a club to view recent history.</div>
-    </div>
-    <div class="pill">
-      <span>Firestore:</span>
-      <strong id="conn">connecting…</strong>
-    </div>
-  </header>
-
-  <div class="wrap">
-    <div class="card">
-      <div class="pad">
-        <div class="row">
-          <h2>Stations</h2>
-          <span class="muted" id="stationCount">0</span>
-        </div>
-      </div>
-      <div class="stations" id="stations"></div>
-    </div>
-
-    <div class="card">
-      <div class="pad">
-        <div class="row" style="margin-bottom:10px">
-          <div>
-            <h2 id="selTitle">Select a station</h2>
-            <div class="sub" id="selSubtitle"></div>
-          </div>
-          <div class="toolbar">
-            <button class="btn active" data-range="96">96h</button>
-            <button class="btn" data-range="24">24h</button>
-            <button class="btn" data-range="12">12h</button>
-            <button class="btn" data-range="6">6h</button>
-            <span style="width:8px"></span>
-            <button class="btn active" data-metric="airF">Air °F</button>
-            <button class="btn" data-metric="iceF">Ice °F</button>
-            <button class="btn" data-metric="rh">RH %</button>
-            <button class="btn" data-metric="co2">CO₂ ppm</button>
-          </div>
-        </div>
-
-        <div class="kpi">
-          <div class="box"><div class="label">Air</div><div class="val" id="kAir">—</div></div>
-          <div class="box"><div class="label">Ice</div><div class="val" id="kIce">—</div></div>
-          <div class="box"><div class="label">RH</div><div class="val" id="kRh">—</div></div>
-          <div class="box"><div class="label">CO₂</div><div class="val" id="kCo2">—</div></div>
-        </div>
-
-        <div style="margin-top:12px">
-          <canvas id="chart"></canvas>
-        </div>
-
-        <div class="sub" style="margin-top:10px">
-          Data model expected:
-          <span class="muted">stations/{stationId} (doc) + stations/{stationId}/readings/{doc} (subcollection)</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase (compat, matches your existing drill.html style) -->
+<header><div class="bar">
+<h1><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#71d6ff" stroke-width="2"/><path d="M1 19h10l4-9 5 16 4-10 2 3h9" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>IcePulse<span>Club Weather Dashboard</span></h1>
+<div id="conn" role="status">Connecting…</div>
+</div></header>
+<main>
+<nav aria-label="Stations"><div class="row"><h3>Stations</h3><span id="count">0</span></div><div id="stations"></div></nav>
+<section>
+<h2 id="club">Select a station</h2>
+<div id="metrics" role="group" aria-label="Choose one or more metrics"></div>
+<div class="panel">
+<div class="row"><h3>Reading history</h3><output id="duration" for="range">Last 6 hours</output></div>
+<div id="legend"></div>
+<div id="scaleHint"></div><div class="plot"><canvas id="chart" role="img" aria-label="Station readings over time"></canvas><div id="notice" role="status">Connecting…</div></div>
+<div class="range">
+<input type="range" id="range" min="0" max="1000" value="0" aria-label="History ending at the latest reading" disabled>
+<div class="row"><span>6 hours</span><span id="dates"></span><span>All history</span></div>
+</div>
+</div>
+</section>
+</main>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
@@ -127,215 +119,284 @@
       messagingSenderId: "317028949393",
       appId: "1:317028949393:web:a59ff4fa482f1385074e30"
     };
-
-
-    // ---- Firebase init ----
-    const app = firebase.initializeApp(window.FIREBASE_CONFIG);
-    const db = firebase.firestore();
-
-    const elStations = document.getElementById('stations');
-    const elCount = document.getElementById('stationCount');
-    const elConn = document.getElementById('conn');
-
-    const elTitle = document.getElementById('selTitle');
-    const elSubtitle = document.getElementById('selSubtitle');
-
-    const kAir = document.getElementById('kAir');
-    const kIce = document.getElementById('kIce');
-    const kRh  = document.getElementById('kRh');
-    const kCo2 = document.getElementById('kCo2');
-
-    let selectedStationId = null;
-    let selectedRangeH = 96;
-    let selectedMetric = 'airF';
-    let unsubReadings = null;
-    let chart = null;
-
-    function fmtTs(ts) {
-      if (!ts) return '—';
-      const d = (ts.toDate) ? ts.toDate() : new Date(ts * 1000);
-      return d.toLocaleString();
+const $ = id => document.getElementById(id);
+const slider = $('range'), H = 3600000, MIN = 6*H;
+const metrics = [
+  ['airF','Air Temp 5 ft','°F','temp','#cc520a'],
+  ['air10ftF','Air Temp 10 ft','°F','temp','#ac3877'],
+  ['iceF','Ice Temp','°F','temp','#2069d7'],
+  ['rh','Humidity','%','percent','#008579'],
+  ['co2','CO₂','ppm','carbon','#8243bf'],
+  ['iceSaturationPct','Ice Saturation','%','percent','#a27404'],
+  ['outdoorF','Outdoor Temp','°F','temp','#077eaa'],
+  ['pressureMb','Pressure','mb','pressure','#48566d'],
+  ['iceSpeed','Ice Speed','s','speed','#358423']
+].map(([key,name,unit,axis,color])=>({key,name,unit,axis,color,on:true}));
+const number = v => v == null || v === '' || !Number.isFinite(+v) ? null : +v;
+const format = (v,m) => number(v) == null ? '—' : (+v).toFixed(m.key==='co2'?0:m.key==='iceSpeed'?2:1);
+const millis = ts => ts?.toMillis ? ts.toMillis() : +ts*1000;
+const stamp = new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+let current, chart, db;
+for(const m of metrics){
+  const b = m.button = document.createElement('button');
+  b.style.setProperty('--c',m.color);
+  b.style.setProperty('--t',m.color+'0d');
+  b.innerHTML = '<span class="label">'+m.name+'</span><strong><span>—</span> <small>'+m.unit+'</small></strong>';
+  m.value = b.querySelector('strong span');
+  b.onclick = ()=>{
+    if(m.on && metrics.filter(x=>x.on).length===1) return;
+    m.on=!m.on;
+    draw();
+  };
+  if(m.key==='iceSpeed'){
+    const note=document.createElement('small');
+    note.id='gameTime';note.style.cssText='display:block;font-size:11px';
+    b.append(note);
+  }
+  $('metrics').append(b);
+}
+function values(data){
+  for(const m of metrics){
+    m.value.textContent=format(data?.[m.key],m);
+    if(m.key==='iceSpeed'){
+      const t=data?.iceSpeedTs;
+      $('gameTime').textContent=t?'Last log · '+stamp.format(millis(t)):'Game log';
+      m.button.title=t?'Last Game log • '+stamp.format(millis(t)):'Ice Speed from Game logs';
     }
-
-    function fmtNum(v, digits=1) {
-      if (v === null || v === undefined || Number.isNaN(v)) return '—';
-      return Number(v).toFixed(digits);
+  }
+}
+function status(message){
+  $('conn').textContent=message;
+  $('conn').className=message==='Live'?'live':'';
+}
+function fail(s,error){
+  if(s!==current) return;
+  console.error(error);
+  status('Unavailable');
+  $('notice').textContent='Unable to load readings. Refresh to retry.';
+  slider.disabled=true;
+  if(s) s.failed=true;
+}
+function bounds(s){
+  const total=Math.max(MIN,s.end-s.first);
+  slider.disabled=total<=MIN;
+  const all=+slider.value===1000 && !slider.disabled;
+  // Exponential spacing keeps short intervals easy to select even after years.
+  const span=all ? total : Math.min(total,Math.round(MIN*(total/MIN)**(+slider.value/1000)/60000)*60000);
+  s.start=all?s.first:s.end-span;
+  const minutes=Math.round(span/60000);
+  const parts=[Math.floor(minutes/1440)+'d',Math.floor(minutes/60)%24+'h',minutes%60+'m'].filter(p=>!p.startsWith('0'));
+  const label=all?'All history':span===MIN?'Last 6 hours':'Last '+parts.join(' ');
+  $('duration').textContent=label;
+  slider.setAttribute('aria-valuetext',label);
+  $('dates').textContent=stamp.format(s.start)+' – '+stamp.format(s.end);
+}
+function draw(){
+  const active=metrics.filter(m=>m.on);
+  for(const m of metrics){
+    m.button.setAttribute('aria-pressed',m.on);
+    m.button.setAttribute('aria-disabled',m.on && active.length===1);
+  }
+  $('legend').replaceChildren(...active.map(m=>{
+    const item=document.createElement('span');
+    item.style.setProperty('--c',m.color);
+    item.textContent=m.name+' ('+m.unit+')';
+    return item;
+  }));
+  const s=current;
+  $('scaleHint').textContent='';
+  if(!s || s.failed || !s.rows) return;
+  const rows=s.rows.filter(r=>r.x>=s.start && r.x<=s.end);
+  const small=innerWidth<650, span=s.end-s.start;
+  const tickDate=new Intl.DateTimeFormat(undefined,span<=24*H?
+    {hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:span<4*24*H?
+    {month:'short',day:'numeric',hour:'numeric'}:span<300*24*H?
+    {month:'short',day:'numeric'}:{month:'short',year:'2-digit'});
+  const scales={x:{type:'linear',min:s.start,max:s.end,grid:{display:false},
+    ticks:{count:small?3:6,maxRotation:0,callback:v=>tickDate.format(v)}}};
+  const groups=new Map();
+  const datasets=active.map((m,i)=>{
+    const speed=m.key==='iceSpeed';
+    const data=[];
+    let lo=Infinity, hi=-Infinity;
+    function add(x,y){
+      if(y!==null){lo=Math.min(lo,y);hi=Math.max(hi,y)}
+      data.push({x,y});
     }
-
-    function setActiveButtons() {
-      document.querySelectorAll('[data-range]').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.range) === selectedRangeH);
-      });
-      document.querySelectorAll('[data-metric]').forEach(b => {
-        b.classList.toggle('active', b.dataset.metric === selectedMetric);
-      });
-    }
-
-    document.querySelectorAll('[data-range]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedRangeH = Number(btn.dataset.range);
-        setActiveButtons();
-        if (selectedStationId) loadReadings(selectedStationId);
-      });
-    });
-
-    document.querySelectorAll('[data-metric]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedMetric = btn.dataset.metric;
-        setActiveButtons();
-        if (selectedStationId) loadReadings(selectedStationId);
-      });
-    });
-
-    function renderStations(docs) {
-      elStations.innerHTML = '';
-      elCount.textContent = String(docs.length);
-
-      docs.forEach(doc => {
-        const data = doc.data() || {};
-        const club = data.clubName || data.name || doc.id;
-        const lastTs = data.lastTs || data.updatedAt || null;
-
-        const div = document.createElement('div');
-        div.className = 'station' + (doc.id === selectedStationId ? ' active' : '');
-        div.innerHTML = `
-          <div class="name">${club}</div>
-          <div class="meta">
-            <span>id: <span class="muted">${doc.id}</span></span>
-            <span>updated: <span class="muted">${fmtTs(lastTs)}</span></span>
-          </div>
-        `;
-        div.addEventListener('click', () => selectStation(doc.id, data));
-        elStations.appendChild(div);
-      });
-    }
-
-    function selectStation(stationId, data) {
-      selectedStationId = stationId;
-      renderStations(currentStations);
-
-      const club = (data && (data.clubName || data.name)) ? (data.clubName || data.name) : stationId;
-      elTitle.textContent = club;
-      elSubtitle.textContent = stationId;
-
-      // KPIs from station doc (fast)
-      kAir.textContent = (data && data.airF != null) ? `${fmtNum(data.airF, 1)}°F` : '—';
-      kIce.textContent = (data && data.iceF != null) ? `${fmtNum(data.iceF, 1)}°F` : '—';
-      kRh.textContent  = (data && data.rh   != null) ? `${fmtNum(data.rh, 1)}%` : '—';
-      kCo2.textContent = (data && data.co2  != null) ? `${Math.round(data.co2)}` : '—';
-
-      loadReadings(stationId);
-    }
-
-    function ensureChart() {
-      if (chart) return chart;
-      const ctx = document.getElementById('chart');
-      chart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: [],
-          datasets: [{ label: '—', data: [], tension: 0.15, pointRadius: 0 }]
-        },
-        options: {
-          responsive: true,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: true },
-            tooltip: { callbacks: {
-              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}`
-            } }
-          },
-          scales: {
-            x: {
-              ticks: { maxRotation: 0 },
-            },
-            y: {
-              beginAtZero: false
-            }
-          }
+    for(const r of rows){
+      if(speed && r.iceSpeedSamples?.length){
+        for(const p of r.iceSpeedSamples){
+          const t=millis(p.ts);
+          if(t>=s.start && t<=s.end && number(p.value)!=null) add(t,+p.value);
         }
-      });
-      return chart;
+      }else if(speed){
+        const t=r.iceSpeedTs?millis(r.iceSpeedTs):r.x;
+        if(number(r.iceSpeed)!=null && t>=s.start && t<=s.end) add(t,+r.iceSpeed);
+      }else add(r.x,number(r[m.key]));
     }
-
-    function readingLimit(hours) {
-      // 10-min cadence expected; add some buffer
-      const perHour = 6;
-      return Math.min(1000, Math.max(12, Math.round(hours * perHour * 1.2)));
+    if(speed){
+      data.sort((a,b)=>a.x-b.x);
+      for(let i=data.length-1;i>0;i--) if(data[i].x===data[i-1].x && data[i].y===data[i-1].y) data.splice(i,1);
     }
-
-    function loadReadings(stationId) {
-      if (unsubReadings) unsubReadings();
-
-      const limit = readingLimit(selectedRangeH);
-
-      const ref = db.collection('stations').doc(stationId).collection('readings')
-        .orderBy('ts', 'desc')
-        .limit(limit);
-
-      unsubReadings = ref.onSnapshot(snap => {
-        elConn.textContent = 'live';
-        const rows = [];
-        snap.forEach(d => rows.push(d.data() || {}));
-
-        // newest -> oldest, reverse for chart left-to-right
-        rows.reverse();
-
-        const labels = rows.map(r => {
-          const t = r.ts;
-          const d = (t && t.toDate) ? t.toDate() : new Date((t || 0) * 1000);
-          return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + '\n' + d.toLocaleDateString();
-        });
-
-        const series = rows.map(r => {
-          const v = r[selectedMetric];
-          return (v === null || v === undefined) ? null : Number(v);
-        });
-
-        const metricLabelMap = {
-          airF: 'Air °F',
-          iceF: 'Ice °F',
-          rh: 'RH %',
-          co2: 'CO₂ ppm'
-        };
-
-        const c = ensureChart();
-        c.data.labels = labels;
-        c.data.datasets[0].label = metricLabelMap[selectedMetric] || selectedMetric;
-        c.data.datasets[0].data = series;
-        c.update('none');
-
-        // Update KPIs from latest reading (more accurate than station doc if you only update readings)
-        const last = rows[rows.length - 1] || null;
-        if (last) {
-          kAir.textContent = (last.airF != null) ? `${fmtNum(last.airF, 1)}°F` : kAir.textContent;
-          kIce.textContent = (last.iceF != null) ? `${fmtNum(last.iceF, 1)}°F` : kIce.textContent;
-          kRh.textContent  = (last.rh   != null) ? `${fmtNum(last.rh, 1)}%` : kRh.textContent;
-          kCo2.textContent = (last.co2  != null) ? `${Math.round(last.co2)}` : kCo2.textContent;
+    if(lo!==Infinity){
+      const g=groups.get(m.axis)||{lo,hi,m};
+      g.lo=Math.min(g.lo,lo);g.hi=Math.max(g.hi,hi);
+      groups.set(m.axis,g);
+    }else $('legend').children[i].textContent+=' · no data';
+    return {label:m.name,metric:m,unit:m.unit,yAxisID:m.axis,borderColor:m.color,
+      backgroundColor:m.color,borderWidth:2,pointRadius:speed?4:rows.length<2?3:0,
+      pointHoverRadius:5,spanGaps:false,showLine:!speed,data};
+  });
+  const compact=groups.size>(small?1:2);
+  if(compact) $('scaleHint').textContent='Each unit has its own scale. The legend shows the bottom and top of each scale.';
+  for(const [axis,g] of groups){
+    const primary=Object.keys(scales).length===1;
+    const pad=Math.max((g.hi-g.lo)*0.08,axis==='speed'?0.05:0.5);
+    const step=axis==='speed'?100:axis==='carbon'?1:10;
+    const min=Math.floor((g.lo-pad)*step)/step,max=Math.ceil((g.hi+pad)*step)/step;
+    scales[axis]={axis:'y',type:'linear',position:primary?'left':'right',min,max,
+      display:!compact||primary,border:{display:false},grid:{display:primary,color:'#e5ecf3'},
+      title:{display:!compact,text:g.m.unit},ticks:{display:!compact,count:6,color:'#52657a',
+        callback:v=>Number(v.toFixed(axis==='speed'?3:2))}};
+    if(compact) active.forEach((m,i)=>{
+      if(m.axis===axis && !$('legend').children[i].textContent.endsWith('no data'))
+        $('legend').children[i].textContent=m.name+' · '+min+' to '+max+' '+m.unit;
+    });
+  }
+  for(const d of datasets) if(!groups.has(d.yAxisID)) d.yAxisID=groups.keys().next().value||'y';
+  if(!groups.size) scales.y={display:false};
+  chart?.destroy();
+  chart=new Chart($('chart'),{type:'line',data:{datasets},options:{
+    parsing:false,animation:false,maintainAspectRatio:false,scales,
+    interaction:{mode:'nearest',axis:'x',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:items=>stamp.format(items[0].parsed.x),
+      label:c=>c.dataset.label+': '+format(c.parsed.y,c.dataset.metric)+' '+c.dataset.unit
+    }}}
+  }});
+  $('notice').textContent=s.loading?'Loading history…':datasets.some(d=>d.data.some(p=>p.y!==null))?'':'No readings for the selected metrics.';
+}
+function reset(){
+  const s=current;
+  if(s){clearTimeout(s.timer);s.stop?.();s.stopFirst?.();s.stopLast?.()}
+  current=null;
+  chart?.destroy();chart=null;
+  slider.value=0;slider.disabled=true;
+  $('duration').textContent='Last 6 hours';
+  $('dates').textContent='';
+  values(null);
+}
+function load(s){
+  if(s!==current || s.failed) return;
+  clearTimeout(s.timer);
+  const lower=Math.max(s.first,s.start);
+  if(s.from<=lower && s.stop){draw();return}
+  s.stop?.();
+  s.from=lower;
+  s.loading=true;
+  $('notice').textContent='Loading history…';
+  const token=++s.version;
+  const query=s.ref.orderBy('ts');
+  const cutoff=typeof s.latest.ts==='number'?lower/1000:firebase.firestore.Timestamp.fromMillis(lower);
+  const request=lower<=s.first?query:query.startAt(cutoff);
+  s.stop=request.onSnapshot({includeMetadataChanges:true},snap=>{
+    if(s!==current || token!==s.version || s.failed) return;
+    if(snap.metadata.fromCache && !snap.metadata.hasPendingWrites) return;
+    s.rows=snap.docs.map(doc=>{
+      const r=doc.data();
+      return {...r,x:millis(r.ts)};
+    });
+    // Break lines across outages longer than three typical sampling intervals.
+    if(s.rows.length>3){
+      const gaps=s.rows.slice(1).map((r,i)=>r.x-s.rows[i].x).filter(x=>x>0).sort((a,b)=>a-b);
+      const threshold=3*gaps[Math.floor(gaps.length/2)];
+      if(gaps.at(-1)>threshold){
+        const split=[];
+        for(const r of s.rows){
+          const prev=split.at(-1);
+          if(prev && r.x-prev.x>threshold) split.push({x:(prev.x+r.x)/2});
+          split.push(r);
         }
-      }, err => {
-        elConn.textContent = 'error';
-        console.error(err);
-      });
-    }
-
-    // ---- Load stations list ----
-    let currentStations = [];
-    db.collection('stations').orderBy('clubName').onSnapshot(snap => {
-      elConn.textContent = 'live';
-      currentStations = [];
-      snap.forEach(doc => currentStations.push(doc));
-      renderStations(currentStations);
-
-      // auto-select first station
-      if (!selectedStationId && currentStations.length) {
-        selectStation(currentStations[0].id, currentStations[0].data());
+        s.rows=split;
       }
-    }, err => {
-      elConn.textContent = 'error';
-      console.error(err);
-      elStations.innerHTML = '<div class="pad muted">Firestore read failed. Check your Firebase config and rules.</div>';
-    });
-  </script>
+    }
+    s.loading=false;
+    status('Live');
+    draw();
+  },err=>fail(s,err));
+}
+slider.oninput=()=>{
+  const s=current;
+  if(!s || slider.disabled) return;
+  bounds(s);
+  clearTimeout(s.timer);
+  if(s.from<=Math.max(s.start,s.first)) draw();
+  else {
+    $('notice').textContent='Loading history…';
+    s.timer=setTimeout(()=>load(s),300);
+  }
+};
+slider.onchange=()=>{if(current && !slider.disabled) load(current)};
+function select(doc){
+  if(doc.id===current?.id) return;
+  reset();
+  const s=current={id:doc.id,ref:doc.ref.collection('readings'),version:0};
+  $('club').textContent=clubName(doc);
+  values(doc.data());
+  for(const button of $('stations').children) button.setAttribute('aria-current',button.station===s.id);
+  status('Connecting…');
+  $('notice').textContent='Loading readings…';
+  function update(){
+    if(s.first==null || !s.latest || s.end<s.first) return;
+    bounds(s);
+    load(s);
+  }
+  function watch(direction,callback){
+    return s.ref.orderBy('ts',direction).limit(1).onSnapshot({includeMetadataChanges:true},snap=>{
+      if(current!==s || s.failed || snap.metadata.fromCache) return;
+      if(snap.empty){
+        s.stop?.();s.stop=null;s.version++;s.first=null;s.latest=null;s.rows=null;
+        chart?.destroy();chart=null;slider.disabled=true;slider.value=0;
+        $('dates').textContent='';$('duration').textContent='Last 6 hours';
+        $('notice').textContent='No readings yet.';status('Live');values(doc.data());return;
+      }
+      callback(snap.docs[0].data());
+      update();
+    },err=>fail(s,err));
+  }
+  s.stopFirst=watch('asc',r=>s.first=millis(r.ts));
+  s.stopLast=watch('desc',r=>{
+    s.latest=r;s.end=millis(r.ts);
+    values({...r,iceSpeed:r.iceSpeed??doc.data().iceSpeed,iceSpeedTs:r.iceSpeedTs??doc.data().iceSpeedTs});
+  });
+}
+matchMedia('(max-width:649px)').addEventListener('change',draw);
+const clubName=doc=>doc.data().clubName || doc.data().name || 'Unnamed station';
+draw();
+try{
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  db=firebase.firestore();
+  db.collection('stations').orderBy('clubName').onSnapshot({includeMetadataChanges:true},snap=>{
+    if(snap.metadata.fromCache){status('Connecting…');return}
+    $('count').textContent=snap.size;
+    $('stations').replaceChildren(...snap.docs.map(doc=>{
+      const b=document.createElement('button');
+      b.textContent=clubName(doc);
+      b.station=doc.id;
+      b.setAttribute('aria-current',doc.id===current?.id);
+      b.onclick=()=>select(doc);
+      return b;
+    }));
+    const selected=snap.docs.find(doc=>doc.id===current?.id);
+    if(selected){
+      $('club').textContent=clubName(selected);
+      const latest=current.latest||selected.data();
+      values({...latest,iceSpeed:latest.iceSpeed??selected.data().iceSpeed,iceSpeedTs:latest.iceSpeedTs??selected.data().iceSpeedTs});
+      if(current.rows && !current.failed) status('Live');
+    }else if(snap.size) select(snap.docs[0]);
+    else{reset();status('Connected');$('club').textContent='No stations';$('notice').textContent='No stations available.'}
+  },err=>fail(current,err));
+}catch(err){fail(current,err)}
+</script>
 </body>
 </html>
