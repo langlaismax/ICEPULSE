@@ -36,8 +36,7 @@
     .game-body{padding:0 16px 16px 16px}
     .thumb{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
     .thumb img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
-    .thumb .overlay{position:absolute;inset:auto 10px 10px 10px;display:flex;justify-content:flex-end}
-    .open-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;box-shadow:0 10px 20px rgba(15,111,255,.25)}
+
     .meta{color:var(--muted);font-size:.92rem;margin-top:10px}
     .positions{position:relative;background:#fbfdff;border:1px dashed var(--border);padding:12px 12px;border-radius:10px;margin-top:10px;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
     .positions strong{font-family:inherit}
@@ -205,6 +204,26 @@ html,body{padding:0!important}
 input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
 @media(max-width:650px){.wrap{margin:16px auto 34px}.form-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form-row input{min-width:0;width:100%}.form-row button{width:100%}}
 
+
+/* Drill cards: one on mobile, two on tablets, three across on desktops. */
+.game-card{min-width:0}
+.game-body{min-width:0}
+@media (min-width:1180px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+/* Keep submission fields usable as card widths become narrower. */
+@media (min-width:760px){
+  .form-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-row input{min-width:0;width:100%}
+  .form-row button{width:100%;min-width:0}
+}
+
+/* Built-in vector houses display even when PNG files or app.js cannot load. */
+.thumb .house-diagram{
+ display:block;width:100%;height:auto;aspect-ratio:1/2;
+ border:1px solid var(--border);border-radius:10px;
+ background:#fff;pointer-events:none;
+}
 </style>
 <style id="drill-reliability-fix">
 .drill-scoring-card{margin-bottom:16px}
@@ -230,7 +249,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
   </div>
   <div class="ip-nav-band">
     <nav class="ip-global-nav" aria-label="IcePulse tools">
-      <a class="ip-nav-link" href="icepulse_stations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v2m8-2v2M4.9 6.5l1.4 1.4m11.4-1.4-1.4 1.4"/><path d="M8 17.5a4.5 4.5 0 0 1 .2-9 6.5 6.5 0 0 1 12.4 2.7A4.4 4.4 0 0 1 20 20H9a4.5 4.5 0 0 1-1-8.9"/></svg><span>Curling Stations</span></a><a class="ip-nav-link" href="drill.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4m-5-16H5a2 2 0 0 0-2 2c0 4 2 6 6 6m8-8h2a2 2 0 0 1 2 2c0 4-2 6-6 6"/><path d="M7 3h10v7a5 5 0 0 1-10 0V3Z"/></svg><span>Drill Highscores</span></a><a class="ip-nav-link" href="scrape_patterns.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18m8-18v18M3 10h18M3 15h18"/></svg><span>Scrape Visualizer</span></a><a class="ip-nav-link" href="h2hcalc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3M19 6l1.5-1.5"/></svg><span>Split Time Calculator</span></a>
+      <a class="ip-nav-link" href="icepulse_stations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h11a4.5 4.5 0 0 0 .4-8.98A6.4 6.4 0 0 0 6 11.5 3.75 3.75 0 0 0 7 19Z"/></svg><span>Curling Stations</span></a><a class="ip-nav-link" href="drill.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8m-4-4v4m-5-16H5a2 2 0 0 0-2 2c0 4 2 6 6 6m8-8h2a2 2 0 0 1 2 2c0 4-2 6-6 6"/><path d="M7 3h10v7a5 5 0 0 1-10 0V3Z"/></svg><span>Drill Highscores</span></a><a class="ip-nav-link" href="scrape_patterns.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18m8-18v18M3 10h18M3 15h18"/></svg><span>Scrape Visualizer</span></a><a class="ip-nav-link" href="h2hcalc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3M19 6l1.5-1.5"/></svg><span>Split Time Calculator</span></a>
     </nav>
   </div>
 </header>
@@ -254,11 +273,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">Crazy Eights</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/crazy-eights" target="_blank" rel="noopener noreferrer">
-            <img src="drills/crazy-eights.png" alt="Crazy Eights drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="Crazy Eights curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="189" cy="189" r="9.3" fill="#fff" opacity="0.84"/><circle cx="189" cy="189" r="8.0" fill="#4b5964"/><circle cx="189" cy="189" r="5.9" fill="#ffe915"/><ellipse cx="187" cy="186.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="189" cy="105" r="9.3" fill="#fff" opacity="0.84"/><circle cx="189" cy="105" r="8.0" fill="#4b5964"/><circle cx="189" cy="105" r="5.9" fill="#ffe915"/><ellipse cx="187" cy="102.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="105" cy="189" r="9.3" fill="#fff" opacity="0.84"/><circle cx="105" cy="189" r="8.0" fill="#4b5964"/><circle cx="105" cy="189" r="5.9" fill="#ffe915"/><ellipse cx="103" cy="186.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="105" cy="105" r="9.3" fill="#fff" opacity="0.84"/><circle cx="105" cy="105" r="8.0" fill="#4b5964"/><circle cx="105" cy="105" r="5.9" fill="#ffe915"/><ellipse cx="103" cy="102.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="273" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="273" r="8.0" fill="#4b5964"/><circle cx="147" cy="273" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="270.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="273" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="273" cy="147" r="8.0" fill="#4b5964"/><circle cx="273" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="271" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="21" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="21" r="8.0" fill="#4b5964"/><circle cx="147" cy="21" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="18.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="21" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="21" cy="147" r="8.0" fill="#4b5964"/><circle cx="21" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="19" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -287,11 +304,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">Great Wall</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/great-wall" target="_blank" rel="noopener noreferrer">
-            <img src="drills/great-wall.png" alt="Great Wall drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="Great Wall curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="136.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="136.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="136.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="134.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="115.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="115.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="115.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="113.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="94.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="94.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="94.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="92.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="73.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="73.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="73.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="71.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="157.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="157.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="157.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="155.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="178.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="178.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="178.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="176.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="199.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="199.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="199.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="197.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="220.5" cy="294" r="9.3" fill="#fff" opacity="0.84"/><circle cx="220.5" cy="294" r="8.0" fill="#4b5964"/><circle cx="220.5" cy="294" r="5.9" fill="#ffe915"/><ellipse cx="218.5" cy="291.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -320,11 +335,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">In Offs</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/in-offs" target="_blank" rel="noopener noreferrer">
-            <img src="drills/in-offs.png" alt="In Offs drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="In Offs curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="42" cy="273" r="9.3" fill="#fff" opacity="0.84"/><circle cx="42" cy="273" r="8.0" fill="#4b5964"/><circle cx="42" cy="273" r="5.9" fill="#ffe915"/><ellipse cx="40" cy="270.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="31.5" cy="336" r="9.3" fill="#fff" opacity="0.84"/><circle cx="31.5" cy="336" r="8.0" fill="#4b5964"/><circle cx="31.5" cy="336" r="5.9" fill="#ffe915"/><ellipse cx="29.5" cy="333.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="21" cy="399" r="9.3" fill="#fff" opacity="0.84"/><circle cx="21" cy="399" r="8.0" fill="#4b5964"/><circle cx="21" cy="399" r="5.9" fill="#ffe915"/><ellipse cx="19" cy="396.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="10.5" cy="462" r="9.3" fill="#fff" opacity="0.84"/><circle cx="10.5" cy="462" r="8.0" fill="#4b5964"/><circle cx="10.5" cy="462" r="5.9" fill="#ffe915"/><ellipse cx="8.5" cy="459.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="252" cy="273" r="9.3" fill="#fff" opacity="0.84"/><circle cx="252" cy="273" r="8.0" fill="#4b5964"/><circle cx="252" cy="273" r="5.9" fill="#ffe915"/><ellipse cx="250" cy="270.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="262.5" cy="336" r="9.3" fill="#fff" opacity="0.84"/><circle cx="262.5" cy="336" r="8.0" fill="#4b5964"/><circle cx="262.5" cy="336" r="5.9" fill="#ffe915"/><ellipse cx="260.5" cy="333.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="273" cy="399" r="9.3" fill="#fff" opacity="0.84"/><circle cx="273" cy="399" r="8.0" fill="#4b5964"/><circle cx="273" cy="399" r="5.9" fill="#ffe915"/><ellipse cx="271" cy="396.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="283.5" cy="462" r="9.3" fill="#fff" opacity="0.84"/><circle cx="283.5" cy="462" r="8.0" fill="#4b5964"/><circle cx="283.5" cy="462" r="5.9" fill="#ffe915"/><ellipse cx="281.5" cy="459.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -353,11 +366,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">Nose Hits</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/nose-hits" target="_blank" rel="noopener noreferrer">
-            <img src="drills/nose-hits.png" alt="Nose Hits drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="Nose Hits curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="136.5" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="136.5" cy="147" r="8.0" fill="#4b5964"/><circle cx="136.5" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="134.5" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="105" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="105" cy="147" r="8.0" fill="#4b5964"/><circle cx="105" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="103" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="63" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="63" cy="147" r="8.0" fill="#4b5964"/><circle cx="63" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="61" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="21" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="21" cy="147" r="8.0" fill="#4b5964"/><circle cx="21" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="19" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="157.5" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="157.5" cy="147" r="8.0" fill="#4b5964"/><circle cx="157.5" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="155.5" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="189" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="189" cy="147" r="8.0" fill="#4b5964"/><circle cx="189" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="187" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="231" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="231" cy="147" r="8.0" fill="#4b5964"/><circle cx="231" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="229" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="273" cy="147" r="9.3" fill="#fff" opacity="0.84"/><circle cx="273" cy="147" r="8.0" fill="#4b5964"/><circle cx="273" cy="147" r="5.9" fill="#ffe915"/><ellipse cx="271" cy="144.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -386,11 +397,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">Picket Fences</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/picket-fences" target="_blank" rel="noopener noreferrer">
-            <img src="drills/picket-fences.png" alt="Picket Fences drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="Picket Fences curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="189" cy="283.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="189" cy="283.5" r="8.0" fill="#4b5964"/><circle cx="189" cy="283.5" r="5.9" fill="#ffe915"/><ellipse cx="187" cy="281" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="105" cy="283.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="105" cy="283.5" r="8.0" fill="#4b5964"/><circle cx="105" cy="283.5" r="5.9" fill="#ffe915"/><ellipse cx="103" cy="281" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="126" cy="210" r="9.3" fill="#fff" opacity="0.84"/><circle cx="126" cy="210" r="8.0" fill="#4b5964"/><circle cx="126" cy="210" r="5.9" fill="#ffe915"/><ellipse cx="124" cy="207.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="168" cy="210" r="9.3" fill="#fff" opacity="0.84"/><circle cx="168" cy="210" r="8.0" fill="#4b5964"/><circle cx="168" cy="210" r="5.9" fill="#ffe915"/><ellipse cx="166" cy="207.5" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="157.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="157.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="157.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="155" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="189" cy="157.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="189" cy="157.5" r="8.0" fill="#4b5964"/><circle cx="189" cy="157.5" r="5.9" fill="#ffe915"/><ellipse cx="187" cy="155" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="105" cy="157.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="105" cy="157.5" r="8.0" fill="#4b5964"/><circle cx="105" cy="157.5" r="5.9" fill="#ffe915"/><ellipse cx="103" cy="155" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="283.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="283.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="283.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="281" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -419,11 +428,9 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           <h2 class="game-title">Popcorn</h2>
           <span class="badge">Drill</span>
         </div>
-        <div class="game-body">
-          <a class="thumb" href="https://curling.gg/new/popcorn" target="_blank" rel="noopener noreferrer">
-            <img src="drills/popcorn.png" alt="Popcorn drill cover">
-            <span class="overlay"><span class="open-btn">Open drill →</span></span>
-          </a>
+        <div class="game-body"><div class="thumb">
+            <svg class="house-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 294 588" width="294" height="588" role="img" aria-label="Popcorn curling drill diagram" preserveAspectRatio="xMidYMin meet"><rect x="0" y="0" width="294" height="588" fill="#fff"/><circle cx="147" cy="147" r="126" fill="#f01621"/><circle cx="147" cy="147" r="84" fill="#fff"/><circle cx="147" cy="147" r="42" fill="#142ff5"/><circle cx="147" cy="147" r="10.5" fill="#fff"/><path d="M147 0 V588 M0 147 H294" stroke="#1c2028" stroke-width="1.45" fill="none"/><circle cx="147" cy="147" r="10.5" stroke="#5c6b7a" stroke-width="0.9" fill="none"/><circle cx="147" cy="304.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="304.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="304.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="302" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="346.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="346.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="346.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="344" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="388.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="388.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="388.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="386" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="430.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="430.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="430.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="428" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="283.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="283.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="283.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="281" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="325.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="325.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="325.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="323" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="367.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="367.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="367.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="365" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/><circle cx="147" cy="409.5" r="9.3" fill="#fff" opacity="0.84"/><circle cx="147" cy="409.5" r="8.0" fill="#4b5964"/><circle cx="147" cy="409.5" r="5.9" fill="#ffe915"/><ellipse cx="145" cy="407" rx="2.1" ry="1.5" fill="#fff" opacity="0.65"/></svg>
+          </div>
           <div class="positions">
             <button class="btn-ghost copy-btn" type="button" title="Copy positions" aria-label="Copy positions" data-copy-positions>Copy</button>
             <strong>Chess on Ice — Positions</strong><br>
@@ -677,76 +684,6 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
     // Init copy buttons
     document.addEventListener('DOMContentLoaded', attachCopyButtons);
   </script>
-  <!-- Load your renderer -->
-<script src="/app.js"></script>
-
-<!-- Render read-only houses from the <code>B(...), A(...)</code> lines -->
-<script>
-(function(){
-  // Make sure app.js is available
-  if (typeof HouseScenario !== 'function') { 
-    console.error('HouseScenario not found. Is /app.js reachable?'); 
-    return; 
-  }
-
-  const SCALE = 21; // matches your default in app.js
-  const DRILLS = ['crazy-eights','great-wall','in-offs','nose-hits','picket-fences','popcorn'];
-
-  // Parse <code>B(...)</code> / <code>A(...)</code> from a card
-  function parseCodes(article){
-    const codes = Array.from(article.querySelectorAll('.positions code'))
-      .map(c => c.textContent.trim());
-    const reds = [], yellows = [];
-    for (const line of codes){
-      const target = line.startsWith('B(') ? reds : line.startsWith('A(') ? yellows : null;
-      if (!target) continue;
-      const re = /\(([^)]+)\)/g; let m; let i = 1;
-      while ((m = re.exec(line))){
-        const [x,y] = m[1].split(',').map(v => parseFloat(v.trim()));
-        if (Number.isFinite(x) && Number.isFinite(y)) target.push({x,y,num:i++});
-      }
-    }
-    return {reds, yellows};
-  }
-
-  // Render one card’s house into a canvas
-  function render(slug){
-    const article = document.getElementById(slug);
-    if (!article) return;
-
-    const thumb = article.querySelector('.thumb');
-    const img = thumb && thumb.querySelector('img');
-
-    // Create canvas and swap it in for the image
-    const canvas = document.createElement('canvas');
-    canvas.id = 'house-' + slug;
-    canvas.className = 'house-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    if (img) img.replaceWith(canvas);
-
-    // Build scene
-    const hs = new HouseScenario(SCALE, canvas.id);
-    hs.resetHouse(); // clears + draws rings/lines
-
-    // Convert Chess-on-Ice feet to canvas pixels and draw stones
-    const {reds, yellows} = parseCodes(article);
-    const cx = (SCALE * 14) / 2; // center x (button)
-    const cy = cx;               // center y (button)
-
-    for (const p of reds){
-      const pos = { x: Math.round(cx + p.x * SCALE), y: Math.round(cy + p.y * SCALE) };
-      hs.drawStone(pos, 'red', p.num);
-    }
-    for (const p of yellows){
-      const pos = { x: Math.round(cx + p.x * SCALE), y: Math.round(cy + p.y * SCALE) };
-      hs.drawStone(pos, 'yellow', p.num);
-    }
-  }
-
-  // Render all drill cards
-  DRILLS.forEach(render);
-})();
-</script>
 
 </body>
 </html>
