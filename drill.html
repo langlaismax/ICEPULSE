@@ -88,7 +88,6 @@
       appId: "1:317028949393:web:a59ff4fa482f1385074e30"
     };
   </script>
-
 <style id="icepulse-unified-theme">
 
 /* =================== IcePulse design system / shared site chrome =================== */
@@ -207,6 +206,12 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
 @media(max-width:650px){.wrap{margin:16px auto 34px}.form-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form-row input{min-width:0;width:100%}.form-row button{width:100%}}
 
 </style>
+<style id="drill-reliability-fix">
+.drill-scoring-card{margin-bottom:16px}
+.drill-scoring-guide{display:block;width:100%;height:auto;object-fit:contain}
+/* Keep the scoring forms usable at narrow mobile widths. */
+@media(max-width:650px){.form-row input{min-width:0}.game-body{min-width:0}}
+</style>
 </head>
 <body>
   <header class="ip-site-header">
@@ -232,17 +237,15 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
 <div class="wrap">
 
     <!-- Scoring rubric -->
-    <article class="game-card">
+    <article class="game-card drill-scoring-card">
       <div class="game-head">
         <h2 class="game-title">Drill Scoring</h2>
         <span class="badge">Scoring rubric</span>
       </div>
       <div class="game-body">
-        <table class="score" aria-label="Score rubric">
-		<img src="drills/Scoring.jpg" width="100%">
+        <img class="drill-scoring-guide" src="drills/Scoring.jpg" alt="Curling drill scoring rubric" loading="lazy">
       </div>
     </article>
-	<br></br>
     <section class="grid">
 
       <!-- Crazy Eights -->
@@ -264,7 +267,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vE14MQ22GzDCTY2a-3aNXOWFDg--xpa3" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('crazy-eights', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('crazy-eights', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
@@ -297,7 +300,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vOYgPCddPOZmxwaVuzR9k95814jNUL3_" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('great-wall', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('great-wall', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
@@ -330,7 +333,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vcymoAKUrIRygHrp71QJdJMI0MCk98Ew" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('in-offs', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('in-offs', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
@@ -363,7 +366,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vE14MQ22GzDCTY2a-3aNXOWFDg--xpa3" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('nose-hits', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('nose-hits', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
@@ -396,7 +399,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vkwqozhFkJ0Tp7s50p20ahBurFNHhSBB" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('picket-fences', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('picket-fences', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
@@ -429,7 +432,7 @@ input[type="text"],input[type="number"],input[type="url"]{border-color:#d7e2ee}
           </div>
           <p class="meta"><a href="https://drive.google.com/file/d/1vqS6uoBte1loQMU8tcsUehLW4aX7r-dj" target="_blank" rel="noopener">Instructions</a></p>
 
-          <form class="form-row" onsubmit="event.preventDefault(); submitScore('popcorn', this.name.value, this.score.value, this.proof.value); this.reset();">
+          <form class="form-row" onsubmit="event.preventDefault(); submitScore('popcorn', this.elements.namedItem('name').value, this.elements.namedItem('score').value, this.elements.namedItem('proof').value); this.reset();">
             <input name="name" type="text" placeholder="Name" aria-label="Name" required>
             <input name="score" type="number" placeholder="Score (0–40)" min="0" max="40" step="1" aria-label="Score" required>
             <input name="proof" type="url" placeholder="Proof link (optional)" aria-label="Proof link (optional)" inputmode="url">
