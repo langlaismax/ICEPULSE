@@ -212,6 +212,15 @@ main > nav[aria-label="Stations"],.panel{border-color:var(--border);box-shadow:v
 <style id="stations-cloud-icon">
 .ip-site-header .ip-logo-frame .ip-simple-cloud{display:block;width:100%;height:100%;object-fit:contain}
 </style>
+<style id="stations-timespan-controls">
+.time-presets{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.time-presets-label{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
+.time-preset-buttons{display:flex;gap:5px;flex-wrap:wrap}
+.time-preset-buttons button{min-width:42px;padding:7px 10px;border:1px solid #d9e4f1;border-radius:8px;background:#fff;color:#506783;font-size:12px;line-height:1.2;font-weight:700;text-align:center}
+.time-preset-buttons button:hover{background:#f0f7ff;border-color:#b9d7ff}
+.time-preset-buttons button[aria-pressed="true"]{background:#eaf3ff;color:#075fc9;border-color:#99c6ff;box-shadow:inset 0 0 0 1px #bad8ff}
+@media(max-width:650px){.time-presets{gap:6px;margin-bottom:11px}.time-preset-buttons{gap:4px}.time-preset-buttons button{min-width:37px;padding:7px 8px}}
+</style>
 </head>
 <body>
 <header class="ip-site-header">
@@ -246,7 +255,18 @@ main > nav[aria-label="Stations"],.panel{border-color:var(--border);box-shadow:v
 <div id="legend"></div><div id="scaleHint"></div>
 <div class="plot"><canvas id="chart" role="img" aria-label="Station readings over time"></canvas><div id="notice" role="status">Connecting…</div></div>
 <div class="range">
-<input type="range" id="range" min="0" max="1000" value="0" aria-label="History ending at the latest reading" disabled>
+<div class="time-presets">
+  <span class="time-presets-label">View last</span>
+  <div id="timePresets" class="time-preset-buttons" role="group" aria-label="Recent chart timespan">
+    <button type="button" data-hours="1" aria-pressed="false">1h</button>
+    <button type="button" data-hours="2" aria-pressed="false">2h</button>
+    <button type="button" data-hours="3" aria-pressed="false">3h</button>
+    <button type="button" data-hours="4" aria-pressed="false">4h</button>
+    <button type="button" data-hours="5" aria-pressed="false">5h</button>
+    <button type="button" data-hours="6" aria-pressed="true">6h</button>
+  </div>
+</div>
+<input type="range" id="range" min="0" max="1000" value="0" aria-label="Extend chart window from 6 hours to all history" disabled>
 <div class="row"><span>6 hours</span><span id="dates"></span><span>All history</span></div>
 </div>
 </div>
@@ -268,7 +288,7 @@ main > nav[aria-label="Stations"],.panel{border-color:var(--border);box-shadow:v
       appId: "1:317028949393:web:a59ff4fa482f1385074e30"
     };
 const $ = id => document.getElementById(id);
-const slider = $('range'), H = 3600000, MIN = 6*H;
+const slider = $('range'), timePresets = $('timePresets'), H = 3600000, MIN = 6*H;
 const metrics = [
   ['airF','Air Temp 5 ft','°F','temp','#cc520a'],
   ['air10ftF','Air Temp 10 ft','°F','temp','#ac3877'],
@@ -325,12 +345,21 @@ function fail(s,error){
   slider.disabled=true;
   if(s) s.failed=true;
 }
+function syncTimePresets(s){
+  const selected=+slider.value===0 ? (s?.shortSpan ?? MIN)/H : 0;
+  for(const button of timePresets.querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(+button.dataset.hours===selected));
+  }
+}
 function bounds(s){
   const total=Math.max(MIN,s.end-s.first);
   slider.disabled=total<=MIN;
   const all=+slider.value===1000 && !slider.disabled;
-  // Exponential spacing keeps short intervals easy to select even after years.
-  const span=all ? total : Math.min(total,Math.round(MIN*(total/MIN)**(+slider.value/1000)/60000)*60000);
+  // The 1–6 h buttons use data already loaded for the default six-hour view.
+  // The original slider continues to offer six hours through all history.
+  const span=all ? total : +slider.value===0
+    ? (s.shortSpan ?? MIN)
+    : Math.min(total,Math.round(MIN*(total/MIN)**(+slider.value/1000)/60000)*60000);
   s.start=all?s.first:s.end-span;
   const minutes=Math.round(span/60000);
   const parts=[Math.floor(minutes/1440)+'d',Math.floor(minutes/60)%24+'h',minutes%60+'m'].filter(p=>!p.startsWith('0'));
@@ -338,6 +367,7 @@ function bounds(s){
   $('duration').textContent=label;
   slider.setAttribute('aria-valuetext',label);
   $('dates').textContent=stamp.format(s.start)+' – '+stamp.format(s.end);
+  syncTimePresets(s);
 }
 function draw(){
   const active=metrics.filter(m=>m.on);
@@ -453,6 +483,7 @@ function reset(){
   draw();
   chart?.destroy();chart=null;
   slider.value=0;slider.disabled=true;
+  syncTimePresets(null);
   $('duration').textContent='Last 6 hours';
   $('dates').textContent='';
   values(null);
@@ -496,9 +527,24 @@ function load(s){
     draw();
   },err=>fail(s,err));
 }
+for(const button of timePresets.querySelectorAll('button')){
+  button.onclick=()=>{
+    const s=current;
+    if(!s) return;
+    s.shortSpan=+button.dataset.hours*H;
+    slider.value=0;
+    syncTimePresets(s);
+    if(s.first==null || s.end==null) return;
+    bounds(s);
+    clearTimeout(s.timer);
+    if(s.from!=null && s.from<=Math.max(s.start,s.first)) draw();
+    else load(s);
+  };
+}
 slider.oninput=()=>{
   const s=current;
   if(!s || slider.disabled) return;
+  s.shortSpan=MIN;
   bounds(s);
   clearTimeout(s.timer);
   if(s.from<=Math.max(s.start,s.first)) draw();
@@ -519,7 +565,7 @@ function renderCurrent(s){
 function select(doc){
   if(doc.id===current?.id) return;
   reset();
-  const s=current={station:doc.data(),id:doc.id,ref:doc.ref.collection('readings'),version:0};
+  const s=current={station:doc.data(),id:doc.id,ref:doc.ref.collection('readings'),shortSpan:MIN,version:0};
   $('club').textContent=clubName(doc);
   values(doc.data());
   for(const button of $('stations').children) button.setAttribute('aria-current',button.station===s.id);
