@@ -1,0 +1,99 @@
+{
+  "format": "icepulse-scrape-library-v1",
+  "patterns": [
+    {
+      "id": "four-pass-divider-centre",
+      "name": "4-pass divider / centre",
+      "description": "Basic four-pass pattern: 1H on divider lines followed by 1H on centre line.",
+      "count": 4,
+      "items": [
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H1",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H1",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "id": "shorty1",
+      "name": "Shorty #1",
+      "description": "Gut → 2H centre (30° left forward) → 1H 4-foot (30° right forward).",
+      "count": 5,
+      "items": [
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H1",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "shorty2",
+      "name": "Shorty #2",
+      "description": "Edge divider (30° left forward) × 2 → 4H 4-foot (30° right forward) → 1.5H centre (30° left forward).",
+      "count": 8,
+      "items": [
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H4",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H1.5",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    }
+  ]
+}

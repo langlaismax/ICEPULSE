@@ -269,6 +269,11 @@ main{margin-top:26px}
   .stat{padding:10px 8px}
 }
 
+
+/* External preset library controls */
+.presets-panel #downloadLibrary{width:100%;margin-top:3px}
+.presets-panel #libraryStatus{line-height:1.4;margin:9px 0}
+.presets-panel code{font-size:11px;overflow-wrap:anywhere}
 /* Built-in Shorty scrape sequences */
 .presets-panel #loadBuiltIn{width:100%;text-align:center}
 .presets-panel .preset-description{color:#30577e;background:#f2f7ff;border:1px solid #e0ebfb;padding:10px 11px;border-radius:9px;margin:0 0 12px;min-height:43px}
@@ -315,15 +320,17 @@ main{margin-top:26px}
   <h2 id="presetTitle">Default scrape patterns</h2>
   <div class="field">
     <label for="builtInPattern">Choose a pattern</label>
-    <select id="builtInPattern">
-      <option value="">Select a default scrape…</option>
-      <option value="shorty1">Shorty #1 · 5 physical passes</option>
-      <option value="shorty2">Shorty #2 · 8 physical passes</option>
+    <select id="builtInPattern" disabled>
+      <option value="">Loading pattern library…</option>
     </select>
   </div>
   <p class="preset-description hint" id="presetDescription">Load a starting pattern, then adjust any passes as usual.</p>
   <button class="primary" id="loadBuiltIn" type="button" disabled>Load selected pattern</button>
-  <p class="hint preset-footnote">Loading replaces the current pass sequence but keeps your sheet width. Both patterns can be edited after loading.</p>
+  <p class="hint preset-footnote">Patterns load from <code>scrape_patterns.json</code> beside this page. Loading a preset keeps your current sheet width.</p>
+  <p class="hint" role="status" id="libraryStatus" aria-live="polite">Loading external pattern library…</p>
+  <div class="rule"></div>
+  <button type="button" class="secondary" id="downloadLibrary" disabled>Download library with current pattern</button>
+  <p class="hint preset-footnote">To publish a new or edited preset, download the updated <code>scrape_patterns.json</code> file and replace the copy on your website. The browser cannot overwrite your hosted file directly.</p>
 </section>
 <section class="panel entries-panel">
 <div class="row" style="margin-bottom:10px;align-items:center"><h2 style="margin:0">Ordered scrape entries</h2><span class="selected-number" id="entryCount">2 mirrored pairs</span></div>
@@ -373,24 +380,57 @@ const clamp = (n,lo,hi) => Math.min(hi,Math.max(lo,n));
 const makeEntry = (line='divider',mark='H1',side='auto',angle=0,direction='up') => ({kind:'pair',line,mark,side,angle,tilt:1,direction,adjust:0,diagonal:false,farLine:line,farMark:mark,farSide:side});
 const defaultItems = () => [makeEntry('divider','H1','auto',0,'up'),makeEntry('centre','H1','auto',0,'down')];
 const makeGut = (angle=0,tilt=1,direction='up') => ({kind:'gut',angle,tilt,direction});
-// Factory for the paired, symmetrical entries. A left-side scrape is immediately followed
-// by its mirror (including angle orientation and reciprocal direction).
-function shortyPair(line,mark,tilt){const e=makeEntry(line,mark,'auto',30,'up');e.tilt=tilt;return e;}
-const BUILT_IN_PATTERNS = {
- shorty1:{name:'Shorty #1',description:'Gut → 2H centre (30° left forward) → 1H 4-foot (30° right forward).',
-   build:()=>[makeGut(),shortyPair('centre','H2',1),shortyPair('four','H1',-1)]},
- shorty2:{name:'Shorty #2',description:'Edge divider (30° left forward) × 2 → 4H 4-foot (30° right forward) → 1.5H centre (30° left forward).',
-   build:()=>[shortyPair('divider','E',1),shortyPair('divider','E',1),shortyPair('four','H4',-1),shortyPair('centre','H1.5',1)]}
-};
+// Named scrape patterns are loaded at runtime from scrape_patterns.json.
+// Browser-local editing state is separate from this published library.
+const BUILT_IN_PATTERNS = new Map();
+const LIBRARY_URL = 'scrape_patterns.json';
+let libraryReady = false;
 function loadBuiltInPattern(key){
- const pattern=BUILT_IN_PATTERNS[key];if(!pattern)return;
- const items=pattern.build(),count=sumPasses(items);
- // Keep the user-selected sheet width and the established display preferences.
- model.items=items;model.count=count;model.name=pattern.name;model.selected=0;
+ const pattern=BUILT_IN_PATTERNS.get(key);if(!pattern)return;
+ const imported=fromAny({name:pattern.name,count:pattern.count,width:model.width,items:pattern.items});
+ if(!imported){$('libraryStatus').textContent='This pattern contains invalid data.';return;}
+ model.items=imported.items;model.count=imported.count;model.name=pattern.name;model.selected=0;
  expanded.clear();rebuild();syncView();renderEntryEditor();renderSequence();draw();persist();
  $('saveStatus').textContent=pattern.name+' loaded. All passes are editable.';
 }
-
+function describePreset(){
+ const pattern=BUILT_IN_PATTERNS.get($('builtInPattern').value);
+ $('loadBuiltIn').disabled=!pattern;
+ $('presetDescription').textContent=pattern?pattern.description:'Load a starting pattern, then adjust any passes as usual.';
+}
+async function loadPatternLibrary(){
+ const picker=$('builtInPattern');
+ try{
+  const response=await fetch(LIBRARY_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const raw=await response.json();
+  if(raw?.format!=='icepulse-scrape-library-v1'||!Array.isArray(raw.patterns))throw new Error('Invalid library file format');
+  const next=new Map();
+  for(const item of raw.patterns){
+   if(typeof item?.id!=='string'||! /^[a-z0-9_-]+$/.test(item.id)||next.has(item.id))throw new Error('Duplicate or invalid pattern ID');
+   if(typeof item.name!=='string'||!item.name.trim()||item.name.length>90||typeof item.description!=='string')throw new Error('Invalid pattern name or description');
+   if(!Array.isArray(item.items)||item.items.length>15||!Number.isInteger(item.count)||item.count<1||item.count>15)throw new Error('Invalid scrape pass count');
+   if(sumPasses(item.items)!==item.count||item.items.some(entry=>!entry||!['gut','pair'].includes(entry.kind)))throw new Error('Invalid scrape pass sequence');
+   const validated=fromAny({name:item.name,count:item.count,width:175,items:item.items});
+   if(!validated)throw new Error('Invalid pass details in '+item.name);
+   next.set(item.id,{id:item.id,name:item.name,description:item.description,count:validated.count,items:validated.items});
+  }
+  if(!next.size)throw new Error('No patterns found');
+  BUILT_IN_PATTERNS.clear();
+  for(const [id,p] of next)BUILT_IN_PATTERNS.set(id,p);
+  const selected=picker.value;
+  picker.replaceChildren(new Option('Select a default scrape…',''));
+  for(const p of BUILT_IN_PATTERNS.values())picker.add(new Option(p.name+' · '+p.count+' physical passes',p.id));
+  picker.value=BUILT_IN_PATTERNS.has(selected)?selected:'';
+  picker.disabled=false;libraryReady=true;$('downloadLibrary').disabled=false;
+  $('libraryStatus').textContent=BUILT_IN_PATTERNS.size+' patterns loaded from '+LIBRARY_URL+'.';
+  describePreset();
+ }catch(err){
+  picker.replaceChildren(new Option('Pattern library unavailable',''));picker.disabled=true;
+  $('loadBuiltIn').disabled=true;$('downloadLibrary').disabled=true;libraryReady=false;
+  $('libraryStatus').textContent='Could not load '+LIBRARY_URL+': '+err.message+'. Use a web server and keep the HTML and JSON in the same folder.';
+ }
+}
 const niceWidth = w => Math.floor(w/12)+' ft '+Math.round(w%12)+' in';
 const holeLabel = mark => MARK_OPTIONS.find(o=>o[0]===mark)?.[1]||mark;
 const lineLabel = line => LINE_OPTIONS.find(o=>o[0]===line)?.[1]||line;
@@ -654,12 +694,22 @@ function exported(){return {format:'icepulse-scrape-v4',name:model.name,count:mo
 $('patternName').oninput=e=>{model.name=e.target.value;draw();persist()};
 $('sheetWidth').oninput=e=>{model.width=+e.target.value;$('sheetWidthLabel').textContent=niceWidth(model.width);draw();persist()};
 
-$('builtInPattern').onchange=()=>{
- const key=$('builtInPattern').value,pattern=BUILT_IN_PATTERNS[key];
- $('loadBuiltIn').disabled=!pattern;
- $('presetDescription').textContent=pattern?pattern.description:'Load a starting pattern, then adjust any passes as usual.';
-};
+$('builtInPattern').onchange=describePreset;
 $('loadBuiltIn').onclick=()=>loadBuiltInPattern($('builtInPattern').value);
+$('downloadLibrary').onclick=()=>{
+ if(!libraryReady)return;
+ const name=model.name.trim();
+ if(!name){$('libraryStatus').textContent='Name the current scrape pattern before adding it to the library.';return;}
+ const patterns=[...BUILT_IN_PATTERNS.values()].map(p=>({id:p.id,name:p.name,description:p.description,count:p.count,items:p.items}));
+ // An existing pattern with the same name is updated; otherwise a new preset is added.
+ const match=patterns.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase());
+ let id=match?.id||slug(name);
+ if(!match){let n=2;while(patterns.some(p=>p.id===id))id=slug(name)+'-'+n++;}
+ const entry={id,name,description:match?.description||'Custom scrape pattern',count:model.count,items:clone(model.items)};
+ if(match)patterns[patterns.indexOf(match)]=entry;else patterns.push(entry);
+ download(LIBRARY_URL,new Blob([JSON.stringify({format:'icepulse-scrape-library-v1',patterns},null,2)+'\n'],{type:'application/json'}));
+ $('libraryStatus').textContent=(match?'Updated '+name:'Added '+name)+' in the downloaded file. Replace '+LIBRARY_URL+' on your server to publish.';
+};
 $('newPassType').onchange=()=>{$('addPass').disabled=model.count+($('newPassType').value==='gut'?1:2)>MAX_PASSES};
 $('addPass').onclick=()=>addItem($('newPassType').value);
 $('passCount').onchange=e=>setCount(e.target.value);
@@ -755,6 +805,7 @@ $('heatmap').addEventListener('mouseleave',()=>{hover=null;$('inspection').textC
 $('heatmap').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*e.currentTarget.width/r.width,y=(e.clientY-r.top)*e.currentTarget.height/r.height,g=GEOM;if(x<g.x||x>g.x+g.w||y<g.y||y>g.y+g.h)return;const t=1-(y-g.y)/g.h;
  let best=-1,bestDistance=35;model.passes.slice(0,model.visible).forEach((p,i)=>{const d=Math.abs(toPixelX(centerAt(p,t))-x);if(d<bestDistance){best=i;bestDistance=d}});if(best!==-1){model.selected=groupOfPass(best);renderEntryEditor();renderSequence();draw()}});
 syncView();renderEntryEditor();renderSequence();draw();
+loadPatternLibrary();
 </script>
 </body>
 </html>
