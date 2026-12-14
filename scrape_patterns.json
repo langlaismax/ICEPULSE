@@ -13,7 +13,8 @@
           "mark": "H1",
           "angle": 0,
           "tilt": 1,
-          "direction": "up"
+          "direction": "up",
+          "side": "L"
         },
         {
           "kind": "pair",
@@ -21,39 +22,67 @@
           "mark": "H1",
           "angle": 0,
           "tilt": 1,
-          "direction": "down"
+          "direction": "down",
+          "side": "R"
         }
       ]
     },
     {
       "id": "shorty1",
       "name": "Shorty #1",
-      "description": "Gut → 2H centre (30° left forward) → 1H 4-foot (30° right forward).",
-      "count": 5,
+      "description": "Two Gut passes (1 up, 2 down), followed by a mirrored angled 1H 4-foot pair (3,4); interpreted from the four-number diagram.",
+      "count": 4,
       "items": [
         {
           "kind": "gut",
-          "angle": 0,
+          "angle": 30,
           "tilt": 1,
           "direction": "up"
         },
         {
-          "kind": "pair",
-          "line": "centre",
-          "mark": "H2",
+          "kind": "gut",
           "angle": 30,
           "tilt": 1,
-          "direction": "up"
+          "direction": "down"
         },
         {
           "kind": "pair",
           "line": "four",
           "mark": "H1",
+          "side": "R",
           "angle": 30,
           "tilt": -1,
-          "direction": "down"
+          "direction": "up"
         }
-      ]
+      ],
+      "source": "User-supplied Shorty Pattern #1 diagram and corrected two-Gut instruction",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "instruction": "Gut",
+          "travel": "near→far (up)",
+          "bladeSlant": "rises to right"
+        },
+        {
+          "pass": 2,
+          "instruction": "Gut",
+          "travel": "far→near (down)",
+          "bladeSlant": "rises to right"
+        },
+        {
+          "pass": 3,
+          "instruction": "Angled 4-foot / 1H approximately",
+          "travel": "near→far (up)",
+          "bladeSlant": "falls to right"
+        },
+        {
+          "pass": 4,
+          "instruction": "Mirror of pass 3",
+          "travel": "far→near (down)",
+          "bladeSlant": "falls to right"
+        }
+      ],
+      "modellingNote": "The four-number diagram appears to show two distinct Gut passes followed by two outer angled scrapes. Earlier written instructions also said \"2H centre\"; the separate extra pair is omitted here to fit the pictured four physical passes. Verify hole-side and hole-reference values. Existing editor forces the second outer pass to mirror the first; image shows blade slant of both outer passes in the same direction."
     },
     {
       "id": "shorty2",
@@ -67,7 +96,8 @@
           "mark": "E",
           "angle": 30,
           "tilt": 1,
-          "direction": "up"
+          "direction": "up",
+          "side": "L"
         },
         {
           "kind": "pair",
@@ -75,7 +105,8 @@
           "mark": "E",
           "angle": 30,
           "tilt": 1,
-          "direction": "up"
+          "direction": "up",
+          "side": "L"
         },
         {
           "kind": "pair",
@@ -83,7 +114,8 @@
           "mark": "H4",
           "angle": 30,
           "tilt": -1,
-          "direction": "up"
+          "direction": "up",
+          "side": "L"
         },
         {
           "kind": "pair",
@@ -91,9 +123,1631 @@
           "mark": "H1.5",
           "angle": 30,
           "tilt": 1,
+          "direction": "up",
+          "side": "R"
+        }
+      ]
+    },
+    {
+      "id": "shorty3",
+      "name": "Shorty #3",
+      "description": "Gut up → Gut down → Angled pair near centre / 4-foot → Angled outer pair · Approximate blade references inferred from the diagram; editable.",
+      "count": 6,
+      "source": "User-supplied Shorty #3 numbered scrape diagram",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "up",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        },
+        {
+          "pass": 2,
+          "travel": "down",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        },
+        {
+          "pass": 3,
+          "travel": "up",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 4,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 5,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 6,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        }
+      ],
+      "modellingNote": "Pass number, near/far travel, general lateral placement and approximate blade slant are interpreted from the sketch. Blade-hole marks and angles (30° approximated) are not specified numerically. The mirrored-pair engine reverses travel and tilt automatically for the second scrape; individual illustrated blade angles/positions may not match this symmetry exactly.",
+      "items": [
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "L",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up",
+          "adjust": 10
+        }
+      ]
+    },
+    {
+      "id": "shorty4",
+      "name": "Shorty #4",
+      "description": "Wide outer pair → Reverse outer pair → 4-foot pair → Inner pair · Approximate blade references inferred from the diagram; editable.",
+      "count": 8,
+      "source": "User-supplied Shorty #4 numbered scrape diagram",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 2,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 3,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 4,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 5,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 6,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 7,
+          "travel": "up",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 8,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        }
+      ],
+      "modellingNote": "Pass number, near/far travel, general lateral placement and approximate blade slant are interpreted from the sketch. Blade-hole marks and angles (30° approximated) are not specified numerically. The mirrored-pair engine reverses travel and tilt automatically for the second scrape; individual illustrated blade angles/positions may not match this symmetry exactly.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "R",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H3",
+          "side": "R",
+          "angle": 30,
+          "tilt": 1,
           "direction": "up"
         }
       ]
+    },
+    {
+      "id": "shorty5",
+      "name": "Shorty #5",
+      "description": "Gut up → Gut down → Straight outer mirrored pair · Approximate blade references inferred from the diagram; editable.",
+      "count": 4,
+      "source": "User-supplied Shorty #5 numbered scrape diagram",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "up",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        },
+        {
+          "pass": 2,
+          "travel": "down",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        },
+        {
+          "pass": 3,
+          "travel": "up",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        },
+        {
+          "pass": 4,
+          "travel": "down",
+          "bladeSlant": "straight",
+          "source": "diagram"
+        }
+      ],
+      "modellingNote": "Pass number, near/far travel, general lateral placement and approximate blade slant are interpreted from the sketch. Blade-hole marks and angles (30° approximated) are not specified numerically. The source indicates straight blades for all four scrapes. The mirrored-pair engine reverses travel and tilt automatically for the second scrape; individual illustrated blade angles/positions may not match this symmetry exactly.",
+      "items": [
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "shorty6",
+      "name": "Shorty #6",
+      "description": "Inner angled pair → Outer angled pair · Approximate blade references inferred from the diagram; editable.",
+      "count": 4,
+      "source": "User-supplied Shorty #6 numbered scrape diagram",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 2,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 3,
+          "travel": "up",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 4,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        }
+      ],
+      "modellingNote": "Pass number, near/far travel, general lateral placement and approximate blade slant are interpreted from the sketch. Blade-hole marks and angles (30° approximated) are not specified numerically. The mirrored-pair engine reverses travel and tilt automatically for the second scrape; individual illustrated blade angles/positions may not match this symmetry exactly.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "R",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "shorty7",
+      "name": "Shorty #7",
+      "description": "Outer angled pair → Outer reverse angled pair → Near 4-foot pair → Inner angled pair · Approximate blade references inferred from the diagram; editable.",
+      "count": 8,
+      "source": "User-supplied Shorty #7 numbered scrape diagram",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "up",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 2,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 3,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 4,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 5,
+          "travel": "up",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 6,
+          "travel": "down",
+          "bladeSlant": "rises right",
+          "source": "diagram"
+        },
+        {
+          "pass": 7,
+          "travel": "up",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        },
+        {
+          "pass": 8,
+          "travel": "down",
+          "bladeSlant": "falls right",
+          "source": "diagram"
+        }
+      ],
+      "modellingNote": "Pass number, near/far travel, general lateral placement and approximate blade slant are interpreted from the sketch. Blade-hole marks and angles (30° approximated) are not specified numerically. The mirrored-pair engine reverses travel and tilt automatically for the second scrape; individual illustrated blade angles/positions may not match this symmetry exactly.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H1",
+          "side": "R",
+          "angle": 30,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H3",
+          "side": "R",
+          "angle": 30,
+          "tilt": -1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-3",
+      "name": "Jon Wall — 3 Pass",
+      "description": "1: Center · 2,3: Edge Straight · Positions/angles not stated in the source are provisional.",
+      "count": 3,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1",
+          "instruction": "Center"
+        },
+        {
+          "passes": "2,3",
+          "instruction": "Edge Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry.",
+      "items": [
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-4",
+      "name": "Jon Wall — 4 Pass",
+      "description": "1,2: 4 Hole Straight · 3,4: Edge Straight · Positions/angles not stated in the source are provisional.",
+      "count": 4,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1,2",
+          "instruction": "4 Hole Straight"
+        },
+        {
+          "passes": "3,4",
+          "instruction": "Edge Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H4",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-4-b",
+      "name": "Jon Wall — 4 Pass (B)",
+      "description": "1,2: 5 Hole Straight · 3,4: Edge Straight · Positions/angles not stated in the source are provisional.",
+      "count": 4,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1,2",
+          "instruction": "5 Hole Straight"
+        },
+        {
+          "passes": "3,4",
+          "instruction": "Edge Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H5",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-5",
+      "name": "Jon Wall — 5 Pass",
+      "description": "1,2: 3 Hole Out · 3,4: Edge In · 5: Center Straight · Positions/angles not stated in the source are provisional.",
+      "count": 5,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1,2",
+          "instruction": "3 Hole Out"
+        },
+        {
+          "passes": "3,4",
+          "instruction": "Edge In"
+        },
+        {
+          "passes": "5",
+          "instruction": "Center Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry. For the editable starter visualization, Out is placed outward from the left four-foot line and In inward from the left divider.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-6-a",
+      "name": "Jon Wall — 6 Pass (a)",
+      "description": "1: Center · 2,3: Edge Straight · 4,5: 1 Hole Straight · 6: Center Straight · Positions/angles not stated in the source are provisional.",
+      "count": 6,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1",
+          "instruction": "Center"
+        },
+        {
+          "passes": "2,3",
+          "instruction": "Edge Straight"
+        },
+        {
+          "passes": "4,5",
+          "instruction": "1 Hole Straight"
+        },
+        {
+          "passes": "6",
+          "instruction": "Center Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry.",
+      "items": [
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H1",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "gut",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-8",
+      "name": "Jon Wall — 8 Pass",
+      "description": "1,2: 4 Hole In · 3,4: 2 Hole Out · 5,6: Edge In · 7,8: Center Straight · Positions/angles not stated in the source are provisional.",
+      "count": 8,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1,2",
+          "instruction": "4 Hole In"
+        },
+        {
+          "passes": "3,4",
+          "instruction": "2 Hole Out"
+        },
+        {
+          "passes": "5,6",
+          "instruction": "Edge In"
+        },
+        {
+          "passes": "7,8",
+          "instruction": "Center Straight"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry. In/Out are provisionally positioned relative to the left four-foot or divider reference.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H4",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "G",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "jon-wall-8-b",
+      "name": "Jon Wall — 8 Pass (b)",
+      "description": "1,2: 5 Hole In · 3,4: Out Down 8ft · 5,6: 1 Hole Straight · 7,8: Edge In · Positions/angles not stated in the source are provisional.",
+      "count": 8,
+      "source": "Jon Wall scrape pattern chart (provided image)",
+      "sourceSteps": [
+        {
+          "passes": "1,2",
+          "instruction": "5 Hole In"
+        },
+        {
+          "passes": "3,4",
+          "instruction": "Out Down 8ft"
+        },
+        {
+          "passes": "5,6",
+          "instruction": "1 Hole Straight"
+        },
+        {
+          "passes": "7,8",
+          "instruction": "Edge In"
+        }
+      ],
+      "modellingNote": "The chart lists hole or edge references but does not identify every guide line, blade side, angle, or travel direction. Entries use editable straight-blade starter positions (0°), not verified Jon Wall blade geometry. The Out Down 8ft entry is represented by a provisional outward, reverse-direction pair; the 8-foot restriction is not modelled by the present full-length coverage engine.",
+      "items": [
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H5",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "E",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H1",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "E",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ]
+    },
+    {
+      "id": "scottish-4",
+      "name": "Scottish — 4 Pass",
+      "description": "Four angled passes, inner pair first then outer pair, alternating directions. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 4,
+      "items": [
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H3",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ],
+      "source": "User-supplied diagram: 4 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "inner left near end",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "inner right far end",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "outer left near end",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "outer right far end",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. All four blade bars in the original drawing appear to slope upward to the right."
+    },
+    {
+      "id": "scottish-5",
+      "name": "Scottish — 5 Pass",
+      "description": "Centre straight first, then two increasingly outer angled pairs. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 5,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H3",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ],
+      "source": "User-supplied diagram: 5 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre bottom, up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "inner right, down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "inner left, up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "outer right, down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "outer left, up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. The original shows the inner pair initially on the right side, which is modelled approximately using the centre reference with left-side holes."
+    },
+    {
+      "id": "scottish-6",
+      "name": "Scottish — 6 Pass",
+      "description": "Three angled pairs progressing from the centre to both dividers. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 6,
+      "items": [
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ],
+      "source": "User-supplied diagram: 6 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "inner left up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "inner right down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "middle left up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "middle right down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "outer left up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "outer right down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. All six blade bars are drawn with a similar rising-right angle; mirrored tilt is an engine approximation."
+    },
+    {
+      "id": "scottish-7",
+      "name": "Scottish — 7 Pass",
+      "description": "Central Gut first, horizontal pair second, then two outward angled pairs. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 7,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H1",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ],
+      "source": "User-supplied diagram: 7 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre gut up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "left horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "right inner angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "left inner angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "right outer angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "left outer angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. The positions of numbered passes 4–7 are approximate; the engine creates each mirrored pair in sequence."
+    },
+    {
+      "id": "scottish-8",
+      "name": "Scottish — 8 Pass",
+      "description": "Central Gut first, horizontal pair, two angled pairs, and a final straight centre pass. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 8,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "gut",
+          "direction": "down",
+          "angle": 0,
+          "tilt": 1
+        }
+      ],
+      "source": "User-supplied diagram: 8 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre Gut up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "left four-foot horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right four-foot horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "left outer angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "left middle angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "left middle angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "left outer angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 8,
+          "travel": "far→near (down)",
+          "imageReading": "centre straight down",
+          "bladeSlant": "horizontal (0°)"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. Individual angled bars in the source share the same rising-right slant; the pairs are mirrored by the app."
+    },
+    {
+      "id": "scottish-12",
+      "name": "Scottish — 12 Pass",
+      "description": "Two central straight passes, two lower angled, six upper angled and two upper straight passes. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 12,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "gut",
+          "direction": "down",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "R",
+          "angle": 20,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H1",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H3",
+          "side": "R",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ],
+      "source": "User-supplied diagram: 12 Pass Scottish.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre near end, up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "centre far end, down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "inner lower right angled up",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "outer lower left angled down",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "right-side upper angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "left-side upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "inner upper angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 8,
+          "travel": "far→near (down)",
+          "imageReading": "outer upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 9,
+          "travel": "near→far (up)",
+          "imageReading": "far left upper angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 10,
+          "travel": "far→near (down)",
+          "imageReading": "inner upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 11,
+          "travel": "near→far (up)",
+          "imageReading": "upper right horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 12,
+          "travel": "far→near (down)",
+          "imageReading": "upper left horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. The diagram also indicates snow-dumping locations around the rink perimeter; these are not represented by the overlap engine. Upper straight passes 11 and 12 are represented as an approximate centre-reference pair."
+    },
+    {
+      "id": "wcf-5",
+      "name": "WCF — 5 Pass",
+      "description": "Five straight passes: centre Gut, inner left/right and outer left/right. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 5,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ],
+      "source": "User-supplied diagram: 5 Pass WCF.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "left inner horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right inner horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "left outer horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "right outer horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. Horizontal layout and order are clear; hole references estimated."
+    },
+    {
+      "id": "wcf-7",
+      "name": "WCF — 7 Pass",
+      "description": "Centre-first mixed straight and angled pattern with seven alternating-direction passes. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 7,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H1",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        }
+      ],
+      "source": "User-supplied diagram: 7 Pass WCF.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre bottom up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "centre top straight down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right outer horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "left outer horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "left upper angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "right upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "left upper angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. Pass 2 is drawn on the centre line and is paired with a right horizontal pass 3 in the sketch; the editor only permits a centre Gut as a true single pass, so pair 2–3 is not an exact geometric reproduction."
+    },
+    {
+      "id": "wcf-8",
+      "name": "WCF — 8 Pass",
+      "description": "Centre Gut, two straight outer passes, four upper angled passes and final centre straight. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 8,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "L",
+          "angle": 0,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "centre",
+          "mark": "H2",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "down"
+        },
+        {
+          "kind": "gut",
+          "direction": "down",
+          "angle": 0,
+          "tilt": 1
+        }
+      ],
+      "source": "User-supplied diagram: 8 Pass WCF(1).webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre bottom up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "left outer horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right outer horizontal up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "left upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "left inner angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "right upper angled down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "left outer angled up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 8,
+          "travel": "far→near (down)",
+          "imageReading": "centre top horizontal down",
+          "bladeSlant": "horizontal (0°)"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. The source has same-slant angled bars; the visualizer mirrors paired tilts."
+    },
+    {
+      "id": "wcf-10",
+      "name": "WCF — 10 Pass",
+      "description": "Two straight centre passes followed by alternating lower- and upper-slanting angled pairs. · Estimated from image: verify blade marks, hole sides and angles.",
+      "count": 10,
+      "items": [
+        {
+          "kind": "gut",
+          "direction": "up",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "gut",
+          "direction": "down",
+          "angle": 0,
+          "tilt": 1
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H2",
+          "side": "L",
+          "angle": 20,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "four",
+          "mark": "H3",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H3",
+          "side": "L",
+          "angle": 20,
+          "tilt": -1,
+          "direction": "up"
+        },
+        {
+          "kind": "pair",
+          "line": "divider",
+          "mark": "H2",
+          "side": "R",
+          "angle": 20,
+          "tilt": 1,
+          "direction": "up"
+        }
+      ],
+      "source": "User-supplied diagram: 10 Pass WCF.webp",
+      "sourceSteps": [
+        {
+          "pass": 1,
+          "travel": "near→far (up)",
+          "imageReading": "centre bottom up",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 2,
+          "travel": "far→near (down)",
+          "imageReading": "centre top straight down",
+          "bladeSlant": "horizontal (0°)"
+        },
+        {
+          "pass": 3,
+          "travel": "near→far (up)",
+          "imageReading": "right lower diagonal up",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 4,
+          "travel": "far→near (down)",
+          "imageReading": "left lower diagonal down",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 5,
+          "travel": "near→far (up)",
+          "imageReading": "right upper diagonal up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 6,
+          "travel": "far→near (down)",
+          "imageReading": "left upper diagonal down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 7,
+          "travel": "near→far (up)",
+          "imageReading": "right lower outer up",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 8,
+          "travel": "far→near (down)",
+          "imageReading": "left lower outer down",
+          "bladeSlant": "falls right (\\), approximate −15–20°"
+        },
+        {
+          "pass": 9,
+          "travel": "near→far (up)",
+          "imageReading": "right upper outer up",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        },
+        {
+          "pass": 10,
+          "travel": "far→near (down)",
+          "imageReading": "left upper outer down",
+          "bladeSlant": "rises right (/), approximate +15–20°"
+        }
+      ],
+      "modellingNote": "All reference holes and angles are approximate interpretations of the drawing, not specified measurements. Paired passes are forced to mirror in the current visualizer, including blade tilt; some drawings show blade bars slanting the same way on both halves. Original depicts two families of diagonal orientations, with one falling right and the other rising right. Mirror pairing cannot reproduce all same-direction blade slopes exactly."
     }
   ]
 }

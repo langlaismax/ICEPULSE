@@ -352,14 +352,14 @@ main{margin-top:26px}
 </section>
 </aside>
 <section class="main-area">
-<div class="plot-header"><div><h2>Scrape overlap map</h2><p>The overlap map follows your exact scrape sequence, including any Gut passes inserted between mirrored pairs. Blade angles and diagonal travel affect coverage. Vertical length is schematic.</p></div><button class="secondary" id="savePng">Download PNG + pattern</button></div>
+<div class="plot-header"><div><h2>Scrape overlap map</h2><p>The overlap map follows your exact scrape sequence, including any Gut passes inserted between mirrored pairs. Black blade bars show blade angle, numbered arrows show travel direction, and diagonal travel affects coverage. Vertical length is schematic.</p></div><button class="secondary" id="savePng">Download PNG + pattern</button></div>
 <div aria-label="Coverage statistics" class="stats">
 <div class="stat"><span class="tag">Ice covered</span><strong id="coveredStat">—</strong></div>
 <div class="stat"><span class="tag">Scraped just once</span><strong id="onceStat">—</strong></div>
 <div class="stat"><span class="tag">Maximum overlap</span><strong id="maxStat">—</strong></div>
 <div class="stat"><span class="tag">Average passes / point</span><strong id="avgStat">—</strong></div>
 </div>
-<section class="panel diagram-panel"><div class="diagram-scroll"><canvas aria-label="A heat map of the curling sheet indicating how many scrape passes cover each point, from green for one pass to red for the most passes, and pale gray for missed areas." height="620" id="heatmap" role="img" width="1100"></canvas></div><div class="inspect"><span id="inspection">Select a point on the rink to inspect overlap.</span><span><strong>Green</strong> = scraped once · <strong>Grey</strong> = missed</span></div><div class="alert" id="uncutWarning" role="status"></div></section>
+<section class="panel diagram-panel"><div class="diagram-scroll"><canvas aria-label="A heat map of the curling sheet indicating how many scrape passes cover each point, from green for one pass to red for the most passes, and pale gray for missed areas." height="620" id="heatmap" role="img" width="1100"></canvas></div><div class="inspect"><span id="inspection">Select a point on the rink to inspect overlap. Black bars show blade angle; numbered arrows show direction.</span><span><strong>Green</strong> = scraped once · <strong>Grey</strong> = missed</span></div><div class="alert" id="uncutWarning" role="status"></div></section>
 <section class="panel"><h3 class="minor-heading">Overlap colour scale</h3><div aria-label="Overlap heat map legend" class="legend" id="colorLegend"></div><p class="stat-note">The scale adjusts to the highest overlap in the displayed passes. Green is one scrape, red is the most scrapes at any point, and grey means no pass reached that ice.</p></section>
 <section class="panel"><div class="row" style="margin-bottom:11px"><h2 style="margin:0">Pass sequence</h2><span class="selected-number" id="sequenceCount">4 passes</span></div><div aria-label="Physical scrape sequence in execution order" class="sequence" id="sequence"></div><p class="stat-note">Scrapes follow the ordered entries. Mirrored pairs run left then right; individual Gut passes can occur anywhere, including more than once. Near end = bottom, far end = top. On mobile, the whole map fits on screen; turn your device sideways for a larger view.</p></section>
 </section>
@@ -411,9 +411,19 @@ async function loadPatternLibrary(){
    if(typeof item.name!=='string'||!item.name.trim()||item.name.length>90||typeof item.description!=='string')throw new Error('Invalid pattern name or description');
    if(!Array.isArray(item.items)||item.items.length>15||!Number.isInteger(item.count)||item.count<1||item.count>15)throw new Error('Invalid scrape pass count');
    if(sumPasses(item.items)!==item.count||item.items.some(entry=>!entry||!['gut','pair'].includes(entry.kind)))throw new Error('Invalid scrape pass sequence');
+   // The external JSON can explicitly choose which side of the blade's holes
+   // aligns with the reference line on the FIRST scrape of a mirrored pair.
+   // The second scrape automatically mirrors it.
+   item.items.forEach((entry,index)=>{
+    if(entry.kind!=='pair')return;
+    for(const field of ['side','farSide']){
+     if(entry[field]!==undefined&&!['auto','L','R'].includes(entry[field]))
+      throw new Error(item.name+' entry '+(index+1)+': '+field+' must be L, R, or auto');
+    }
+   });
    const validated=fromAny({name:item.name,count:item.count,width:175,items:item.items});
    if(!validated)throw new Error('Invalid pass details in '+item.name);
-   next.set(item.id,{id:item.id,name:item.name,description:item.description,count:validated.count,items:validated.items});
+   next.set(item.id,{id:item.id,name:item.name,description:item.description,count:validated.count,items:validated.items,source:item.source,sourceSteps:item.sourceSteps,modellingNote:item.modellingNote});
   }
   if(!next.size)throw new Error('No patterns found');
   BUILT_IN_PATTERNS.clear();
@@ -662,19 +672,53 @@ function draw(){const cn=$('heatmap'),ctx=cn.getContext('2d');ctx.clearRect(0,0,
  if(model.showGuides){for(const [ref] of REFS){const x=toPixelX(refX(ref));ctx.save();ctx.lineWidth=ref==='center'?2.6:1.5;ctx.strokeStyle=ref==='center'?'rgba(22,53,83,.8)':'rgba(26,58,89,.55)';ctx.setLineDash(ref.includes('Divider')?[]:[6,5]);ctx.beginPath();ctx.moveTo(x,GEOM.y);ctx.lineTo(x,GEOM.y+GEOM.h);ctx.stroke();ctx.restore();
   const short=ref==='leftDivider'?'Left divider':ref==='rightDivider'?'Right divider':ref==='center'?'Centre':'4-foot';ctx.fillStyle='#516882';ctx.font='600 12px Inter,system-ui,sans-serif';ctx.textAlign=ref==='leftDivider'?'left':ref==='rightDivider'?'right':'center';ctx.fillText(short,x,GEOM.y-9);
  }}
- if(model.showPaths){passes.forEach((p,i)=>{
-  const c=centers(p),xNear=toPixelX(c.near),xFar=toPixelX(c.far),yNear=GEOM.y+GEOM.h,yFar=GEOM.y;
-  const isActive=groupOfPass(i)===model.selected;
-  ctx.save();ctx.beginPath();ctx.rect(GEOM.x,GEOM.y,GEOM.w,GEOM.h);ctx.clip();
-  if(isActive){ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.setLineDash([8,6]);for(const edge of [-projectedWidth(p)/2,projectedWidth(p)/2]){ctx.beginPath();ctx.moveTo(toPixelX(c.near+edge),yNear);ctx.lineTo(toPixelX(c.far+edge),yFar);ctx.stroke()}}
-  ctx.beginPath();ctx.moveTo(xNear,yNear);ctx.lineTo(xFar,yFar);ctx.setLineDash(isActive?[]:[5,6]);ctx.lineWidth=isActive?3.6:1.9;ctx.strokeStyle=isActive?'#ffffffee':'#102b5088';ctx.stroke();
-  if(isActive){ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(xNear,yNear);ctx.lineTo(xFar,yFar);ctx.strokeStyle='#115ccc';ctx.lineWidth=2;ctx.stroke()}
-  const q=.18+(i%4)*.135,midx=xNear+(xFar-xNear)*q,midy=yNear+(yFar-yNear)*q;
-  ctx.save();ctx.translate(midx,midy);ctx.rotate(-p.angle*Math.PI/180);ctx.beginPath();ctx.moveTo(-22,0);ctx.lineTo(22,0);ctx.strokeStyle=isActive?'#0f6fff':'#163a62';ctx.lineWidth=isActive?6:3;ctx.setLineDash([]);ctx.stroke();ctx.restore();
-  ctx.setLineDash([]);ctx.beginPath();ctx.arc(midx,midy,11,0,Math.PI*2);ctx.fillStyle=isActive?'#0f6fff':'#163a62';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 12px Inter,system-ui,sans-serif';ctx.fillText(i+1,midx,midy+.5);
-  const a=.81,ax=xNear+(xFar-xNear)*a,ay=yNear+(yFar-yNear)*a,ang=p.direction==='up'?Math.atan2(yFar-yNear,xFar-xNear):Math.atan2(yNear-yFar,xNear-xFar);
-  ctx.translate(ax,ay);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fillStyle=isActive?'#fff':'#163a62';ctx.fill();ctx.restore();
- })}
+ if(model.showPaths){
+  passes.forEach((p,i)=>{
+   const c=centers(p),xNear=toPixelX(c.near),xFar=toPixelX(c.far),yNear=GEOM.y+GEOM.h,yFar=GEOM.y;
+   const isActive=groupOfPass(i)===model.selected;
+   const frac=(i+1)/(passes.length+1),midx=xNear+(xFar-xNear)*frac,midy=yNear+(yFar-yNear)*frac;
+   const bladeAngle=-p.angle*Math.PI/180,halfLen=(BLADE/model.width*GEOM.w)/2;
+   const dx=Math.cos(bladeAngle)*halfLen,dy=Math.sin(bladeAngle)*halfLen;
+   const travel={x:(p.direction==='up'?xFar-xNear:xNear-xFar),y:(p.direction==='up'?yFar-yNear:yNear-yFar)};
+   const mag=Math.hypot(travel.x,travel.y)||1,ux=travel.x/mag,uy=travel.y/mag;
+   const arrowX=midx-ux*62,arrowY=midy-uy*62;
+   ctx.save();ctx.beginPath();ctx.rect(GEOM.x,GEOM.y,GEOM.w,GEOM.h);ctx.clip();
+   ctx.setLineDash(isActive?[]:[6,7]);ctx.lineWidth=isActive?2.8:1.4;ctx.strokeStyle=isActive?'rgba(15,111,255,.65)':'rgba(20,48,78,.28)';
+   ctx.beginPath();ctx.moveTo(xNear,yNear);ctx.lineTo(xFar,yFar);ctx.stroke();
+   if(isActive){ctx.setLineDash([8,6]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(255,255,255,.92)';for(const edge of [-projectedWidth(p)/2,projectedWidth(p)/2]){ctx.beginPath();ctx.moveTo(toPixelX(c.near+edge),yNear);ctx.lineTo(toPixelX(c.far+edge),yFar);ctx.stroke();}}
+   ctx.setLineDash([]);
+   ctx.strokeStyle='rgba(255,255,255,.96)';ctx.lineWidth=isActive?16:12;ctx.beginPath();ctx.moveTo(midx-dx,midy-dy);ctx.lineTo(midx+dx,midy+dy);ctx.stroke();
+   ctx.strokeStyle=isActive?'#0f6fff':'#000';ctx.lineWidth=isActive?12:10;ctx.beginPath();ctx.moveTo(midx-dx,midy-dy);ctx.lineTo(midx+dx,midy+dy);ctx.stroke();
+   ctx.restore();
+
+   const stemW=34,stemH=42,headW=58,headH=30,lineLen=22;
+   const badgeFill=isActive?'#0f6fff':'#000';
+   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.strokeStyle=isActive?'#0f6fff':'#101820';ctx.lineWidth=2.2;ctx.beginPath();
+   if(p.direction==='up'){ctx.moveTo(arrowX,arrowY+lineLen);ctx.lineTo(arrowX,arrowY+2);}
+   else {ctx.moveTo(arrowX,arrowY-lineLen);ctx.lineTo(arrowX,arrowY-2);}
+   ctx.stroke();
+   ctx.fillStyle=badgeFill;ctx.beginPath();
+   if(p.direction==='up'){
+    ctx.rect(arrowX-stemW/2,arrowY-headH-stemH,stemW,stemH);
+    ctx.moveTo(arrowX,arrowY-headH);ctx.lineTo(arrowX-headW/2,arrowY);ctx.lineTo(arrowX+headW/2,arrowY);ctx.closePath();
+   }else{
+    ctx.rect(arrowX-stemW/2,arrowY,stemW,stemH);
+    ctx.moveTo(arrowX,arrowY+headH+stemH);ctx.lineTo(arrowX-headW/2,arrowY+stemH);ctx.lineTo(arrowX+headW/2,arrowY+stemH);ctx.closePath();
+   }
+   ctx.fill();
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 14px Inter,system-ui,sans-serif';
+   const labelY=p.direction==='up'?arrowY-headH-stemH/2:arrowY+stemH/2;
+   ctx.fillText(i+1,arrowX,labelY+1);
+   ctx.restore();
+
+   ctx.save();ctx.fillStyle=isActive?'#0f6fff':'#17395d';ctx.font='700 11px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   const angleText=Math.abs(p.angle)+'°';
+   const lx=midx+Math.cos(bladeAngle)*(halfLen+22),ly=midy+Math.sin(bladeAngle)*(halfLen+22);
+   ctx.fillText(angleText,lx,ly);
+   ctx.restore();
+  });
+ }
  ctx.save();ctx.fillStyle='#60738d';ctx.font='600 12px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('NEAR END ↓',GEOM.x+3,GEOM.y+GEOM.h+23);ctx.textAlign='right';ctx.fillText('FAR END ↑',GEOM.x+GEOM.w,GEOM.y-31);ctx.restore();
  const total=NX*NY,pct=n=>(100*n/total).toFixed(1)+'%';
  $('coveredStat').textContent=pct(covered);$('onceStat').textContent=pct(once);$('maxStat').textContent=max+'×';$('avgStat').textContent=(totalCount/total).toFixed(2)+'×';
@@ -684,7 +728,7 @@ function draw(){const cn=$('heatmap'),ctx=cn.getContext('2d');ctx.clearRect(0,0,
  const frag=document.createDocumentFragment();for(let k=0;k<=max;k++){const item=document.createElement('span');item.className='legend-item';const sw=document.createElement('span');sw.className='swatch';sw.style.background=palette(k,max||1);item.append(sw,document.createTextNode(k===0?'Not scraped':k===1?'1 scrape':k+' scrapes'));frag.append(item)}$('colorLegend').replaceChildren(frag);
  if(hover)inspectAt(hover.x,hover.y);
 }
-function inspectAt(px,py){const {x,y,w,h}=GEOM;if(px<x||px>x+w||py<y||py>y+h){$('inspection').textContent='Select a point on the rink to inspect overlap.';return}
+function inspectAt(px,py){const {x,y,w,h}=GEOM;if(px<x||px>x+w||py<y||py>y+h){$('inspection').textContent='Select a point on the rink to inspect overlap. Black bars show blade angle; numbered arrows show direction.';return}
  const inches=(px-x)/w*model.width,ix=clamp(Math.floor(inches),0,model.width-1),iy=clamp(Math.floor((py-y)/h*heatCells.length),0,heatCells.length-1),k=heatCells[iy]?.[ix]||0;
  $('inspection').textContent=inches.toFixed(1)+' in from left divider · '+(inches-model.width/2).toFixed(1)+' in from centre · '+k+' '+(k===1?'scrape':'scrapes');
 }
@@ -700,7 +744,7 @@ $('downloadLibrary').onclick=()=>{
  if(!libraryReady)return;
  const name=model.name.trim();
  if(!name){$('libraryStatus').textContent='Name the current scrape pattern before adding it to the library.';return;}
- const patterns=[...BUILT_IN_PATTERNS.values()].map(p=>({id:p.id,name:p.name,description:p.description,count:p.count,items:p.items}));
+ const patterns=[...BUILT_IN_PATTERNS.values()].map(p=>({id:p.id,name:p.name,description:p.description,count:p.count,items:p.items,...(p.source?{source:p.source}:{}),...(Array.isArray(p.sourceSteps)?{sourceSteps:p.sourceSteps}:{}),...(p.modellingNote?{modellingNote:p.modellingNote}:{})}));
  // An existing pattern with the same name is updated; otherwise a new preset is added.
  const match=patterns.find(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase());
  let id=match?.id||slug(name);
@@ -801,7 +845,7 @@ function downloadPatternPng(){
 
 $('savePng').onclick=downloadPatternPng;
 $('heatmap').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*e.currentTarget.width/r.width,y=(e.clientY-r.top)*e.currentTarget.height/r.height;hover={x,y};inspectAt(x,y)});
-$('heatmap').addEventListener('mouseleave',()=>{hover=null;$('inspection').textContent='Select a point on the rink to inspect overlap.'});
+$('heatmap').addEventListener('mouseleave',()=>{hover=null;$('inspection').textContent='Select a point on the rink to inspect overlap. Black bars show blade angle; numbered arrows show direction.'});
 $('heatmap').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*e.currentTarget.width/r.width,y=(e.clientY-r.top)*e.currentTarget.height/r.height,g=GEOM;if(x<g.x||x>g.x+g.w||y<g.y||y>g.y+g.h)return;const t=1-(y-g.y)/g.h;
  let best=-1,bestDistance=35;model.passes.slice(0,model.visible).forEach((p,i)=>{const d=Math.abs(toPixelX(centerAt(p,t))-x);if(d<bestDistance){best=i;bestDistance=d}});if(best!==-1){model.selected=groupOfPass(best);renderEntryEditor();renderSequence();draw()}});
 syncView();renderEntryEditor();renderSequence();draw();
